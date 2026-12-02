@@ -3,20 +3,87 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Художница Елена Карташова</title>
-  <meta name="description" content="Сайт художницы Елены Карташовой.">
+  <title>Художница Елена Карташова — авторская живопись маслом</title>
+  <meta name="description" content="Уникальные картины маслом в наличии и на заказ. Напишу картину под вашу задачу, в том числе по фото. Доставка по всей России.">
+  <link rel="canonical" href="https://kartashovaelena.github.io/">
 
   <link rel="icon" href="/favicon.ico" sizes="16x16 24x24 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/icons/favicon-16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="assets/icons/site.webmanifest">
   <meta name="theme-color" content="#ffffff">
 
-  <style>
-    html, body {
-      margin: 0;
-      padding: 0;
-      height: 100%;
-      background: #ffffff;
-    }
-  </style>
+  <link rel="preload" as="image" href="assets/img/covers/cover-1.jpg" fetchpriority="high">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/css/style.css?v=8172ab88">
 </head>
-<body></body>
+<body>
+  <header class="site-header">
+    <a class="logo" href="/">Елена Карташова</a>
+
+    <nav class="nav" aria-label="Основное меню">
+      <ul class="nav__list">
+        <li class="nav__item nav__item--has-sub">
+          <a class="nav__link nav__link--sub" href="#works">Работы</a>
+          <ul class="nav__dropdown">
+            <li><a href="#available">Картины в наличии</a></li>
+            <li><a href="#custom">Картина на заказ</a></li>
+            <li><a href="#portraits">Портреты</a></li>
+          </ul>
+        </li>
+        <li class="nav__item"><a class="nav__link" href="#about">О художнике</a></li>
+        <li class="nav__item"><a class="nav__link" href="#contacts">Контакты</a></li>
+      </ul>
+    </nav>
+
+    <a class="btn" href="https://t.me/nukyhelenuky" target="_blank" rel="noopener noreferrer">Связаться</a>
+  </header>
+
+  <section class="hero" data-hero-slider aria-label="Галерея работ">
+    <div class="hero__slides">
+      <div class="hero__slide is-active">
+        <img src="assets/img/covers/cover-1.jpg" alt="Елена Карташова с картиной на выставке" width="1280" height="960" fetchpriority="high" decoding="async">
+      </div>
+      <div class="hero__slide" aria-hidden="true">
+        <img src="assets/img/covers/cover-2.jpg" alt="Картина маслом в интерьере" width="1280" height="960" decoding="async">
+      </div>
+      <div class="hero__slide" aria-hidden="true">
+        <img src="assets/img/covers/cover-3.jpg" alt="Елена Карташова держит написанную картину" width="3455" height="2207" decoding="async">
+      </div>
+      <div class="hero__slide" aria-hidden="true">
+        <img src="assets/img/covers/cover-4.jpg" alt="Работа маслом в раме на кирпичной стене" width="1280" height="960" decoding="async">
+      </div>
+    </div>
+
+    <button class="hero__arrow hero__arrow--prev" type="button" aria-label="Предыдущий слайд">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+        <path d="M15 4 7 12l8 8"/>
+      </svg>
+    </button>
+    <button class="hero__arrow hero__arrow--next" type="button" aria-label="Следующий слайд">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+        <path d="m9 4 8 8-8 8"/>
+      </svg>
+    </button>
+
+    <div class="hero__dots" role="group" aria-label="Слайды">
+      <button class="hero__dot is-active" type="button" aria-label="Слайд 1" aria-current="true"></button>
+      <button class="hero__dot" type="button" aria-label="Слайд 2"></button>
+      <button class="hero__dot" type="button" aria-label="Слайд 3"></button>
+      <button class="hero__dot" type="button" aria-label="Слайд 4"></button>
+    </div>
+
+    <div class="hero__content">
+      <h1 class="hero__title">Авторская живопись маслом</h1>
+      <p class="hero__text">Уникальные картины в наличии, напишу картину под Вашу задачу, можем использовать фото. Передам настроение, характер и нужную атмосферу через живопись с доставкой по всей России</p>
+    </div>
+  </section>
+
+  <script src="assets/js/hero-slider.js?v=57b3f5a9" defer></script>
+</body>
 </html>
