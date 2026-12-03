@@ -649,7 +649,7 @@ body.menu-open .mobile-menu {
 
   .hero__content {
     right: var(--pad);
-    bottom: 80px;
+    bottom: var(--pad);
     max-width: 560px;
   }
 
@@ -681,6 +681,10 @@ body.menu-open .mobile-menu {
   .player {
     right: auto;
     left: var(--pad);
+  }
+
+  .hero__content {
+    bottom: 80px;
   }
 }
 

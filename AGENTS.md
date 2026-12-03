@@ -107,7 +107,7 @@ HASH=$(md5 -q assets/style.css | cut -c1-8)
 sed -i '' -E "s/style\.css\?v=[a-f0-9]+/style.css?v=$HASH/" index.html
 ```
 
-Сейчас в корне: `assets/css/style.css?v=e799c64d`, `assets/js/hero-slider.js?v=1959f102`, `assets/js/menu.js?v=2b61afea`. После правки этих файлов обновлять хеш в `index.html` тем же способом. В архиве стоит `assets/style.css?v=ffe68aec` — если правите архивный CSS, обновите хеш в `maintenance/index.html` и `maintenance/404.html`. Картинки и иконки можно не версионировать.
+Сейчас в корне: `assets/css/style.css?v=791902e1`, `assets/js/hero-slider.js?v=1959f102`, `assets/js/menu.js?v=2b61afea`. После правки этих файлов обновлять хеш в `index.html` тем же способом. В архиве стоит `assets/style.css?v=ffe68aec` — если правите архивный CSS, обновите хеш в `maintenance/index.html` и `maintenance/404.html`. Картинки и иконки можно не версионировать.
 
 ## Справка: архивная заглушка (maintenance/)
 
