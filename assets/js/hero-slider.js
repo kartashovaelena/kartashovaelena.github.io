@@ -104,7 +104,7 @@
 
   /* Свайп: мышью с зажатой кнопкой и пальцем */
   root.addEventListener("pointerdown", function (event) {
-    if (event.target.closest("button, a, .player")) return;
+    if (event.target.closest("button, a, .player, .hero__content")) return;
     if (event.pointerType === "mouse" && event.button !== 0) return;
     drag = { x: event.clientX, y: event.clientY, id: event.pointerId };
     if (event.pointerType === "mouse" && root.setPointerCapture) {

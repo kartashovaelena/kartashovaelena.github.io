@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="assets/css/style.css?v=53aa9b67">
+  <link rel="stylesheet" href="assets/css/style.css?v=cee9a8cb">
 </head>
 <body>
   <header class="site-header">
@@ -92,7 +92,7 @@
     </nav>
   </div>
 
-  <section class="hero" data-hero-slider aria-label="Галерея работ">
+  <section class="hero" id="top" data-hero-slider aria-label="Галерея работ">
     <div class="hero__slides">
       <div class="hero__slide is-active">
         <img src="assets/img/covers/cover-1.jpg" alt="Елена Карташова с картиной на выставке" width="1280" height="960" fetchpriority="high" decoding="async" draggable="false">
@@ -138,8 +138,10 @@
     </div>
 
     <div class="hero__content">
-      <h1 class="hero__title">Авторская живопись маслом</h1>
-      <p class="hero__text">Уникальные картины в наличии, напишу картину под Вашу задачу, можем использовать фото. Передам настроение, характер и нужную атмосферу через живопись с доставкой по всей России</p>
+      <div class="hero__intro">
+        <h1 class="hero__title">Авторская живопись маслом</h1>
+        <p class="hero__text">Уникальные картины в наличии, напишу картину под Вашу задачу, можем использовать фото. Передам настроение, характер и нужную атмосферу через живопись с доставкой по всей России</p>
+      </div>
     </div>
   </section>
 
@@ -179,11 +181,20 @@
 
     <div class="site-footer__bottom">
       <p class="site-footer__copy">© Елена Карташова, <span id="year">2026</span></p>
-      <p class="site-footer__author">Дизайн и вайбкод: <a href="https://t.me/fedoroj" target="_blank" rel="noopener noreferrer">Сергей Фёдоров</a></p>
+
+      <div class="site-footer__meta">
+        <p class="site-footer__author">Дизайн и код: <a href="https://t.me/fedoroj" target="_blank" rel="noopener noreferrer">Сергей Фёдоров</a></p>
+        <a class="site-footer__top" href="#top">
+          Вернуться наверх
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+            <path d="M12 19V5M5 12l7-7 7 7"/>
+          </svg>
+        </a>
+      </div>
     </div>
   </footer>
 
-  <script src="assets/js/menu.js?v=2b61afea" defer></script>
-  <script src="assets/js/hero-slider.js?v=1959f102" defer></script>
+  <script src="assets/js/menu.js?v=6e569e30" defer></script>
+  <script src="assets/js/hero-slider.js?v=241c5d56" defer></script>
 </body>
 </html>

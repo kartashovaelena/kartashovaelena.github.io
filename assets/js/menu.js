@@ -73,6 +73,16 @@
     });
   }
 
+  /* «Вернуться наверх»: не полагаемся на хеш (повторный клик с #top не скроллит) */
+  var topLink = document.querySelector(".site-footer__top");
+  if (topLink) {
+    topLink.addEventListener("click", function (event) {
+      event.preventDefault();
+      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+    });
+  }
+
   var year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();
 })();
