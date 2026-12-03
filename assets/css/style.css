@@ -69,8 +69,24 @@ button:focus-visible {
   padding: var(--pad);
 }
 
-.logo {
+.header__left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
   justify-self: start;
+}
+
+/* лёгкий градиент под шапкой: 20% чёрного сверху к 0 к концу навигации */
+.site-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0) 100%);
+}
+
+.logo {
   font-size: 24px;
   font-weight: 500;
   line-height: 1;
@@ -357,9 +373,7 @@ body.menu-open .mobile-menu {
   inset: 0;
   z-index: 2;
   pointer-events: none;
-  background:
-    linear-gradient(180deg, rgba(0, 0, 0, 0.38) 0%, rgba(0, 0, 0, 0) 26%),
-    linear-gradient(0deg, rgba(0, 0, 0, 0.46) 0%, rgba(0, 0, 0, 0) 34%);
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.2) 100%);
 }
 
 .hero__slides {
@@ -387,20 +401,8 @@ body.menu-open .mobile-menu {
   object-position: center;
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .hero {
-    cursor: grab;
-  }
-
-  .hero:active {
-    cursor: grabbing;
-  }
-
-  .hero button,
-  .hero a,
-  .player {
-    cursor: pointer;
-  }
+.hero button {
+  cursor: pointer;
 }
 
 /* Стрелки */
@@ -477,6 +479,10 @@ body.menu-open .mobile-menu {
 
 .player__icon {
   display: block;
+}
+
+.player__icon[hidden] {
+  display: none;
 }
 
 .player__steps {
@@ -669,6 +675,15 @@ body.menu-open .mobile-menu {
   }
 }
 
+/* Узкие планшеты и мобилка: player уходит влево под текст */
+
+@media (max-width: 1023px) {
+  .player {
+    right: auto;
+    left: var(--pad);
+  }
+}
+
 /* ---------- Мобилка ---------- */
 
 @media (max-width: 767px) {
@@ -738,7 +753,8 @@ body.menu-open .mobile-menu {
   }
 
   .player {
-    right: 16px;
+    left: 16px;
+    right: auto;
     bottom: 16px;
   }
 }
