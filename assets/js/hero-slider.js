@@ -23,7 +23,6 @@
   var index = 0;
   var elapsed = 0;
   var playing = !reduced.matches;
-  var suspended = false;
   var last = 0;
   var drag = null;
 
@@ -70,7 +69,7 @@
     var dt = ts - last;
     last = ts;
 
-    if (playing && !suspended && !document.hidden) {
+    if (playing && !document.hidden) {
       elapsed += dt;
       if (elapsed >= DURATION) {
         go(index + 1);
@@ -95,11 +94,6 @@
   steps.forEach(function (step, i) {
     step.addEventListener("click", function () { go(i); });
   });
-
-  root.addEventListener("mouseenter", function () { suspended = true; });
-  root.addEventListener("mouseleave", function () { suspended = false; });
-  root.addEventListener("focusin", function () { suspended = true; });
-  root.addEventListener("focusout", function () { suspended = false; });
 
   if (reduced.addEventListener) {
     reduced.addEventListener("change", function () {

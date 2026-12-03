@@ -56,7 +56,7 @@ design/                   макеты, тестовые харнессы, ге�
 - стрелки по центру слева/справа (48×48), скрываются только на мобилке (`max-width: 767px`);
 - переключение свайпом: тач и мышь с зажатой кнопкой (Pointer Events, порог 60px по X, горизонталь должна быть больше вертикали). `touch-action: pan-y`, чтобы вертикальный скролл не ломался;
 - выделение и перетаскивание картинок отключены (`user-select: none`, `-webkit-user-drag: none`);
-- пауза при hover, при фокусе внутри и при скрытой вкладке; при `prefers-reduced-motion` автопрокрутка не запускается;
+- пауза только по кнопке play/pause и при скрытой вкладке — наведение курсора слайдшоу не останавливает; при `prefers-reduced-motion` автопрокрутка не запускается;
 - все картинки `object-fit: cover` по центру, первая — `preload` + `fetchpriority=high`.
 
 **Step player** (по мотивам bencho.dev/blocks/step-player, MIT): в правом нижнем углу, отступ 20px. Пилюля с `background: rgba(255,255,255,.1)` и `backdrop-filter: blur(10px)`. Внутри — кнопка play/pause и 4 шага: неактивные точки 8px `rgba(255,255,255,.5)`, активный шаг растягивается в полосу 34px и заполняется белым по мере прокрутки; переход ширины 450ms `cubic-bezier(.22,1,.36,1)`. По умолчанию воспроизведение включено, поэтому иконка кнопки — пауза; переключение иконок через атрибут `hidden` (у SVG нет одноимённого свойства — только `toggleAttribute`). Клик по шагу переключает слайд.
@@ -105,7 +105,7 @@ HASH=$(md5 -q assets/style.css | cut -c1-8)
 sed -i '' -E "s/style\.css\?v=[a-f0-9]+/style.css?v=$HASH/" index.html
 ```
 
-Сейчас в корне: `assets/css/style.css?v=492a0905`, `assets/js/hero-slider.js?v=84d4bc0f`, `assets/js/menu.js?v=21efd89d`. После правки этих файлов обновлять хеш в `index.html` тем же способом. В архиве стоит `assets/style.css?v=ffe68aec` — если правите архивный CSS, обновите хеш в `maintenance/index.html` и `maintenance/404.html`. Картинки и иконки можно не версионировать.
+Сейчас в корне: `assets/css/style.css?v=492a0905`, `assets/js/hero-slider.js?v=1959f102`, `assets/js/menu.js?v=21efd89d`. После правки этих файлов обновлять хеш в `index.html` тем же способом. В архиве стоит `assets/style.css?v=ffe68aec` — если правите архивный CSS, обновите хеш в `maintenance/index.html` и `maintenance/404.html`. Картинки и иконки можно не версионировать.
 
 ## Справка: архивная заглушка (maintenance/)
 
