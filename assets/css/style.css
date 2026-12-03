@@ -643,18 +643,6 @@ body.menu-open .mobile-menu {
 /* ---------- Планшет ---------- */
 
 @media (max-width: 1279px) {
-  .nav {
-    display: none;
-  }
-
-  .burger {
-    display: flex;
-  }
-
-  .site-header {
-    grid-template-columns: 1fr auto;
-  }
-
   .logo {
     font-size: 20px;
   }
@@ -675,9 +663,21 @@ body.menu-open .mobile-menu {
   }
 }
 
-/* Узкие планшеты и мобилка: player уходит влево под текст */
+/* Узкие планшеты и мобилка: меню уходит в бургер, player — влево под текст */
 
-@media (max-width: 1023px) {
+@media (max-width: 900px) {
+  .nav {
+    display: none;
+  }
+
+  .burger {
+    display: flex;
+  }
+
+  .site-header {
+    grid-template-columns: 1fr auto;
+  }
+
   .player {
     right: auto;
     left: var(--pad);

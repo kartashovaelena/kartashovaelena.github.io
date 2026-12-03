@@ -64,7 +64,7 @@
     }
 
     window.addEventListener("resize", function () {
-      if (window.innerWidth > 1279 && body.classList.contains("menu-open")) {
+      if (window.innerWidth > 900 && body.classList.contains("menu-open")) {
         body.classList.remove("menu-open");
         menu.setAttribute("aria-hidden", "true");
         burger.setAttribute("aria-expanded", "false");
