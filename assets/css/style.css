@@ -216,13 +216,13 @@ button:focus-visible {
 }
 
 .site-header.is-light {
-  background: var(--white);
+  background: transparent;
   color: var(--black);
-  border-bottom: 1px solid var(--line);
 }
 
 .site-header.is-light::before {
-  opacity: 0;
+  opacity: 1;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0) 100%);
 }
 
 .brand {
@@ -770,7 +770,7 @@ body.menu-open .mobile-menu {
 .player__steps {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 4px;
 }
 
 .player__step {
@@ -943,6 +943,20 @@ body.menu-open .mobile-menu {
   gap: 12px;
 }
 
+.site-footer__brand-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  transition: opacity 0.2s var(--ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .site-footer__brand-link:hover {
+    opacity: 0.84;
+  }
+}
+
 .site-footer__avatar {
   width: 44px;
   height: 44px;
@@ -978,30 +992,40 @@ body.menu-open .mobile-menu {
 .site-footer__links a,
 .site-footer__author a,
 .site-footer__top {
-  text-decoration: underline dotted;
-  text-decoration-color: rgba(0, 0, 0, 0.4);
+  color: var(--black);
+  transition: color 0.15s var(--ease);
+}
+
+/* Ссылки навигации: подчёркивания в покое нет, на hover — как в меню */
+.site-footer__links a:hover {
+  text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
-  /* Наведение мгновенное, возврат — за 750ms */
-  transition: color 750ms ease, text-decoration-color 750ms ease;
+}
+
+/* Автор и «наверх»: dotted как в архивной версии, hover — оливковый */
+.site-footer__author a,
+.site-footer__top {
+  text-decoration: underline dotted;
+  text-decoration-color: currentColor;
+  text-underline-offset: 3px;
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .site-footer__links a:hover,
   .site-footer__author a:hover,
   .site-footer__top:hover {
-    color: var(--black);
-    text-decoration-style: solid;
-    text-decoration-color: var(--black);
-    transition-duration: 0ms;
+    color: #97a55f;
   }
 }
 
-.site-footer__links a:focus-visible,
+.site-footer__links a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .site-footer__author a:focus-visible,
 .site-footer__top:focus-visible {
-  text-decoration-style: solid;
-  text-decoration-color: var(--black);
+  color: #97a55f;
 }
 
 .site-footer__legal {
@@ -1009,7 +1033,7 @@ body.menu-open .mobile-menu {
   flex-direction: column;
   align-items: center;
   gap: 2px;
-  padding-top: 32px;
+  padding-top: 0;
   font-size: 1rem;
   line-height: 1.3;
 }
@@ -1231,6 +1255,12 @@ body.menu-open .mobile-menu {
 
   .menu-toggle {
     display: inline-flex;
+    font-size: 1rem;
+  }
+
+  .mobile-menu__close,
+  .mobile-menu .brand__name {
+    font-size: 1rem;
   }
 
   .btn--nav,
@@ -1244,7 +1274,7 @@ body.menu-open .mobile-menu {
   }
 
   .brand__name {
-    font-size: 1.125rem;
+    font-size: 1rem;
     letter-spacing: 0.05em;
   }
 
