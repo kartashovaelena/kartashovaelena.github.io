@@ -1,14 +1,36 @@
-/* Мобильное меню (fullscreen, drill-down для «Работы») и год в футере */
+/* Шапка (состояния), мобильное меню, год в футере, «наверх» */
 
 (function () {
   "use strict";
 
   var body = document.body;
-  var burger = document.querySelector(".burger");
+  var header = document.querySelector("[data-site-header]");
+  var hero = document.querySelector(".hero");
+  var burger = document.querySelector(".menu-toggle");
   var menu = document.getElementById("mobile-menu");
   var closeBtn = menu ? menu.querySelector(".mobile-menu__close") : null;
-  var subBtn = menu ? menu.querySelector(".mobile-menu__link--sub") : null;
-  var backBtn = menu ? menu.querySelector(".mobile-menu__back") : null;
+  var accordion = menu ? menu.querySelector(".mobile-menu__toggle") : null;
+
+  /* ---------- Состояния шапки ---------- */
+
+  var headerH = header ? header.offsetHeight : 84;
+
+  function updateHeader() {
+    if (!header) return;
+    var y = window.scrollY || document.documentElement.scrollTop;
+    header.classList.toggle("is-scrolled", y > headerH);
+    var heroH = hero ? hero.offsetHeight : 0;
+    header.classList.toggle("is-light", y >= heroH - headerH);
+  }
+
+  updateHeader();
+  window.addEventListener("scroll", updateHeader, { passive: true });
+  window.addEventListener("resize", function () {
+    headerH = header ? header.offsetHeight : 84;
+    updateHeader();
+  });
+
+  /* ---------- Мобильное меню ---------- */
 
   function openMenu() {
     body.classList.add("menu-open");
@@ -17,18 +39,16 @@
     if (closeBtn) closeBtn.focus({ preventScroll: true });
   }
 
-  function closeMenu() {
+  function closeMenu(returnFocus) {
     body.classList.remove("menu-open");
     menu.setAttribute("aria-hidden", "true");
     burger.setAttribute("aria-expanded", "false");
-    menu.classList.remove("is-sub");
-    if (subBtn) subBtn.setAttribute("aria-expanded", "false");
-    burger.focus({ preventScroll: true });
+    if (returnFocus !== false) burger.focus({ preventScroll: true });
   }
 
   if (burger && menu) {
     burger.addEventListener("click", openMenu);
-    if (closeBtn) closeBtn.addEventListener("click", closeMenu);
+    if (closeBtn) closeBtn.addEventListener("click", function () { closeMenu(); });
 
     document.addEventListener("keydown", function (event) {
       if (event.key === "Escape" && body.classList.contains("menu-open")) {
@@ -42,38 +62,24 @@
       body.classList.remove("menu-open");
       menu.setAttribute("aria-hidden", "true");
       burger.setAttribute("aria-expanded", "false");
-      menu.classList.remove("is-sub");
-      if (subBtn) subBtn.setAttribute("aria-expanded", "false");
     });
 
-    if (subBtn) {
-      subBtn.addEventListener("click", function () {
-        menu.classList.add("is-sub");
-        subBtn.setAttribute("aria-expanded", "true");
-        var first = menu.querySelector(".mobile-menu__sublist .mobile-menu__link");
-        if (first) first.focus({ preventScroll: true });
-      });
-    }
-
-    if (backBtn) {
-      backBtn.addEventListener("click", function () {
-        menu.classList.remove("is-sub");
-        subBtn.setAttribute("aria-expanded", "false");
-        subBtn.focus({ preventScroll: true });
+    if (accordion) {
+      accordion.addEventListener("click", function () {
+        var expanded = accordion.getAttribute("aria-expanded") === "true";
+        accordion.setAttribute("aria-expanded", String(!expanded));
       });
     }
 
     window.addEventListener("resize", function () {
       if (window.innerWidth > 900 && body.classList.contains("menu-open")) {
-        body.classList.remove("menu-open");
-        menu.setAttribute("aria-hidden", "true");
-        burger.setAttribute("aria-expanded", "false");
-        menu.classList.remove("is-sub");
+        closeMenu(false);
       }
     });
   }
 
-  /* «Вернуться наверх»: не полагаемся на хеш (повторный клик с #top не скроллит) */
+  /* ---------- «Вернуться наверх» ---------- */
+
   var topLink = document.querySelector(".site-footer__top");
   if (topLink) {
     topLink.addEventListener("click", function (event) {
@@ -83,6 +89,8 @@
     });
   }
 
+  /* ---------- Год: 2026–2027, 2026–2028 и т.д. ---------- */
+
   var year = document.getElementById("year");
-  if (year) year.textContent = new Date().getFullYear();
+  if (year) year.textContent = String(new Date().getFullYear() + 1);
 })();

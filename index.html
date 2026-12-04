@@ -20,22 +20,22 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="assets/css/style.css?v=455ab858">
+  <link rel="stylesheet" href="assets/css/style.css?v=6cc0da75">
 </head>
 <body>
-  <header class="site-header">
-    <div class="header__left">
-      <button class="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-menu">
-        <span></span>
-        <span></span>
-      </button>
-      <a class="logo" href="/">Елена Карташова</a>
-    </div>
+  <header class="site-header" data-site-header>
+    <a class="brand" href="/">
+      <img class="brand__avatar" src="assets/img/avatar-ek.jpg" alt="" width="32" height="32">
+      <span class="brand__name">Елена Карташова</span>
+    </a>
 
     <nav class="nav" aria-label="Основное меню">
       <ul class="nav__list">
         <li class="nav__item nav__item--has-sub">
-          <a class="nav__link nav__link--sub" href="#available">Работы</a>
+          <button class="nav__link" type="button" aria-expanded="false">
+            Работы
+            <svg class="icon icon--16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 9 12 16 5 9"/></svg>
+          </button>
           <ul class="nav__dropdown">
             <li><a href="#available">Картины в наличии</a></li>
             <li><a href="#custom">Картина на заказ</a></li>
@@ -44,52 +44,89 @@
         </li>
         <li class="nav__item"><a class="nav__link" href="#about">О художнике</a></li>
         <li class="nav__item"><a class="nav__link" href="#contacts">Контакты</a></li>
+        <li class="nav__item"><a class="nav__link" href="#">Пункт меню</a></li>
+        <li class="nav__item"><a class="nav__link" href="#">Пункт меню</a></li>
       </ul>
     </nav>
 
     <div class="header__actions">
-      <a class="btn" href="https://t.me/nukyhelenuky" target="_blank" rel="noopener noreferrer">Связаться</a>
+      <a class="btn btn--sm btn--nav" href="https://t.me/nukyhelenuky" target="_blank" rel="noopener noreferrer">
+        Связаться
+        <svg class="icon icon--16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2.45 11.78 14.45 6.62c1.14-.5 2.28-.96 3.42-1.4 1.06-.42 1.73-.5 2.4-.28.6.2.98.6 1.2 1.2.28.8.2 1.9-.12 3.34l-2.36 11.14c-.26 1.2-.9 1.5-1.9.94l-4.9-3.6-2.36 2.28c-.26.26-.48.48-.98.48l.36-5 9.1-8.22c.4-.36-.08-.56-.6-.2L5.9 14.6 2.2 13.44c-1.06-.34-1.08-1.06.24-1.66Z"/></svg>
+      </a>
+
+      <button class="menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-menu">
+        <span class="menu-toggle__label">Меню</span>
+        <svg class="icon icon--20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true"><path d="M3 9h18M3 15h18"/></svg>
+      </button>
     </div>
   </header>
 
   <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
     <div class="mobile-menu__top">
+      <a class="brand" href="/">
+        <img class="brand__avatar" src="assets/img/avatar-ek.jpg" alt="" width="28" height="28">
+        <span class="brand__name">Елена Карташова</span>
+      </a>
       <button class="mobile-menu__close" type="button" aria-label="Закрыть меню">
-        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
-          <path d="M5 5l14 14M19 5 5 19"/>
-        </svg>
+        <span class="mobile-menu__close-label">Меню</span>
+        <svg class="icon icon--20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
       </button>
-      <a class="mobile-menu__logo" href="/">Елена Карташова</a>
     </div>
 
     <nav class="mobile-menu__nav" aria-label="Мобильное меню">
       <ul class="mobile-menu__list">
-        <li>
-          <button class="mobile-menu__link mobile-menu__link--sub" type="button" aria-expanded="false">
+        <li class="mobile-menu__item">
+          <button class="mobile-menu__link mobile-menu__toggle" type="button" aria-expanded="false">
             Работы
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
-              <path d="m9 5 7 7-7 7"/>
-            </svg>
+            <svg class="icon icon--20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 9 12 16 5 9"/></svg>
           </button>
+          <ul class="mobile-menu__sub">
+            <li><a href="#available">Картины в наличии</a></li>
+            <li><a href="#custom">Картина на заказ</a></li>
+            <li><a href="#portraits">Портреты</a></li>
+          </ul>
         </li>
-        <li><a class="mobile-menu__link" href="#about">О художнике</a></li>
-        <li><a class="mobile-menu__link" href="#contacts">Контакты</a></li>
-      </ul>
-
-      <ul class="mobile-menu__sublist">
-        <li>
-          <button class="mobile-menu__back" type="button">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
-              <path d="M15 5 8 12l7 7"/>
-            </svg>
-            Назад
-          </button>
-        </li>
-        <li><a class="mobile-menu__link mobile-menu__link--small" href="#available">Картины в наличии</a></li>
-        <li><a class="mobile-menu__link mobile-menu__link--small" href="#custom">Картина на заказ</a></li>
-        <li><a class="mobile-menu__link mobile-menu__link--small" href="#portraits">Портреты</a></li>
+        <li class="mobile-menu__item"><a class="mobile-menu__link" href="#about">О художнике</a></li>
+        <li class="mobile-menu__item"><a class="mobile-menu__link" href="#contacts">Контакты</a></li>
+        <li class="mobile-menu__item"><a class="mobile-menu__link" href="#">Пункт меню</a></li>
+        <li class="mobile-menu__item"><a class="mobile-menu__link" href="#">Пункт меню</a></li>
       </ul>
     </nav>
+
+    <div class="mobile-menu__bottom">
+      <ul class="mobile-menu__socials">
+        <li>
+          <a class="social-tile" href="https://t.me/helenuky" target="_blank" rel="noopener noreferrer">
+            <img src="assets/icons/ui/telegram-colored.svg" alt="" width="24" height="24">
+            <span>Канал</span>
+          </a>
+        </li>
+        <li>
+          <a class="social-tile" href="mailto:lenka24.lk34@gmail.com">
+            <img src="assets/icons/ui/mail.svg" alt="" width="24" height="24">
+            <span>Почта</span>
+          </a>
+        </li>
+        <li>
+          <a class="social-tile" href="https://vk.ru/kartashovaelenart" target="_blank" rel="noopener noreferrer">
+            <img src="assets/icons/ui/vk.svg" alt="" width="24" height="24">
+            <span>Группа</span>
+          </a>
+        </li>
+        <li>
+          <a class="social-tile" href="https://www.avito.ru/user/59639c4791173a082c0aa4af482d1f63/profile" target="_blank" rel="noopener noreferrer">
+            <img src="assets/icons/ui/avito.svg" alt="" width="24" height="24">
+            <span>Авито</span>
+          </a>
+        </li>
+      </ul>
+
+      <a class="btn btn--dark btn--block" href="https://t.me/nukyhelenuky" target="_blank" rel="noopener noreferrer">
+        Связаться
+        <svg class="icon icon--16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2.45 11.78 14.45 6.62c1.14-.5 2.28-.96 3.42-1.4 1.06-.42 1.73-.5 2.4-.28.6.2.98.6 1.2 1.2.28.8.2 1.9-.12 3.34l-2.36 11.14c-.26 1.2-.9 1.5-1.9.94l-4.9-3.6-2.36 2.28c-.26.26-.48.48-.98.48l.36-5 9.1-8.22c.4-.36-.08-.56-.6-.2L5.9 14.6 2.2 13.44c-1.06-.34-1.08-1.06.24-1.66Z"/></svg>
+      </a>
+    </div>
   </div>
 
   <section class="hero" id="top" data-hero-slider aria-label="Галерея работ">
@@ -109,39 +146,49 @@
     </div>
 
     <button class="hero__arrow hero__arrow--prev" type="button" aria-label="Предыдущий слайд">
-      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
-        <path d="M15 4 7 12l8 8"/>
-      </svg>
+      <svg class="icon icon--24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg>
     </button>
     <button class="hero__arrow hero__arrow--next" type="button" aria-label="Следующий слайд">
-      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
-        <path d="m9 4 8 8-8 8"/>
-      </svg>
+      <svg class="icon icon--24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg>
     </button>
 
-    <div class="player" data-player>
-      <button class="player__toggle" type="button" aria-label="Пауза" data-player-toggle>
-        <svg class="player__icon player__icon--pause" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-          <path d="M9 5v14M15 5v14"/>
-        </svg>
-        <svg class="player__icon player__icon--play" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" hidden>
-          <path d="M8 5.5v13l10-6.5z"/>
-        </svg>
-      </button>
-
-      <div class="player__steps" role="group" aria-label="Слайды">
-        <button class="player__step is-active" type="button" aria-label="Слайд 1" aria-current="true"><span class="player__fill"></span></button>
-        <button class="player__step" type="button" aria-label="Слайд 2"><span class="player__fill"></span></button>
-        <button class="player__step" type="button" aria-label="Слайд 3"><span class="player__fill"></span></button>
-        <button class="player__step" type="button" aria-label="Слайд 4"><span class="player__fill"></span></button>
-      </div>
-    </div>
-
-    <div class="hero__content">
-      <div class="hero__intro">
+    <div class="hero__bottom">
+      <div class="hero__content">
         <h1 class="hero__title">Авторская<br>живопись маслом</h1>
-        <p class="hero__text">Уникальные картины в наличии, напишу картину под Вашу задачу, можем использовать фото. Передам настроение, характер и нужную атмосферу через живопись с доставкой по всей России</p>
+        <p class="hero__text">Напишу картину под Вашу задачу, можно использовать фото. Передам настроение, характер и нужную атмосферу через живопись с доставкой по всей России</p>
       </div>
+
+      <div class="player" data-player>
+        <button class="player__toggle" type="button" aria-label="Пауза" data-player-toggle>
+          <svg class="player__icon player__icon--pause" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 3.33v9.34M10 3.33v9.34"/></svg>
+          <svg class="player__icon player__icon--play" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" hidden><path d="M5.5 3.6v8.8L12.4 8z"/></svg>
+        </button>
+
+        <div class="player__steps" role="group" aria-label="Слайды">
+          <button class="player__step is-active" type="button" aria-label="Слайд 1" aria-current="true"><span class="player__fill"></span></button>
+          <button class="player__step" type="button" aria-label="Слайд 2"><span class="player__fill"></span></button>
+          <button class="player__step" type="button" aria-label="Слайд 3"><span class="player__fill"></span></button>
+          <button class="player__step" type="button" aria-label="Слайд 4"><span class="player__fill"></span></button>
+        </div>
+      </div>
+
+      <a class="btn btn--md hero__cta" href="https://t.me/nukyhelenuky" target="_blank" rel="noopener noreferrer">
+        Связаться
+        <svg class="icon icon--16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2.45 11.78 14.45 6.62c1.14-.5 2.28-.96 3.42-1.4 1.06-.42 1.73-.5 2.4-.28.6.2.98.6 1.2 1.2.28.8.2 1.9-.12 3.34l-2.36 11.14c-.26 1.2-.9 1.5-1.9.94l-4.9-3.6-2.36 2.28c-.26.26-.48.48-.98.48l.36-5 9.1-8.22c.4-.36-.08-.56-.6-.2L5.9 14.6 2.2 13.44c-1.06-.34-1.08-1.06.24-1.66Z"/></svg>
+      </a>
+
+      <figure class="hero__video" data-duration="23">
+        <video class="hero__video-media" data-video-preview muted loop playsinline preload="auto"
+               poster="assets/img/video-poster.jpg" aria-hidden="true">
+          <source src="assets/video/ek-process-preview.mp4" type="video/mp4">
+        </video>
+        <button class="hero__video-btn" type="button" aria-haspopup="dialog" aria-controls="video-modal" aria-label="Смотреть видео о процессе">
+          <span class="hero__video-pill">
+            <svg class="icon icon--16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M5.5 3.6v8.8L12.4 8z"/></svg>
+            <span class="hero__video-time" data-video-time>23с</span>
+          </span>
+        </button>
+      </figure>
     </div>
   </section>
 
@@ -166,7 +213,8 @@
   <footer class="site-footer" id="contacts">
     <div class="site-footer__inner">
       <div class="site-footer__brand">
-        <p class="site-footer__logo">Елена Карташова</p>
+        <img class="site-footer__avatar" src="assets/img/avatar-ek.jpg" alt="" width="44" height="44">
+        <p class="site-footer__name">Елена Карташова</p>
         <p class="site-footer__note">Живопись маслом на заказ и в наличии. Доставка по всей России.</p>
       </div>
 
@@ -177,24 +225,27 @@
         <a href="https://vk.ru/kartashovaelenart" target="_blank" rel="noopener noreferrer">ВКонтакте</a>
         <a href="mailto:lenka24.lk34@gmail.com">Почта</a>
       </nav>
-    </div>
 
-    <div class="site-footer__bottom">
-      <p class="site-footer__copy">© Елена Карташова, <span id="year">2026</span></p>
-
-      <div class="site-footer__meta">
+      <div class="site-footer__legal">
+        <p class="site-footer__copy">© Елена Карташова, 2026–<span id="year">2027</span>. Все права защищены.</p>
         <p class="site-footer__author">Дизайн и код: <a href="https://t.me/fedoroj" target="_blank" rel="noopener noreferrer">Сергей Фёдоров</a></p>
         <a class="site-footer__top" href="#top">
           Вернуться наверх
-          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
-            <path d="M12 19V5M5 12l7-7 7 7"/>
-          </svg>
+          <svg class="icon icon--14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
         </a>
       </div>
     </div>
   </footer>
 
-  <script src="assets/js/menu.js?v=6e569e30" defer></script>
-  <script src="assets/js/hero-slider.js?v=241c5d56" defer></script>
+  <dialog class="video-modal" id="video-modal" aria-label="Видео о процессе">
+    <button class="video-modal__close" type="button" aria-label="Закрыть видео">
+      <svg class="icon icon--24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
+    </button>
+    <video class="video-modal__player" id="video-modal-player" controls playsinline preload="metadata" data-src="assets/video/ek-process.mp4"></video>
+  </dialog>
+
+  <script src="assets/js/menu.js?v=90271ec1" defer></script>
+  <script src="assets/js/hero-slider.js?v=56adc38d" defer></script>
+  <script src="assets/js/video.js?v=0d309f67" defer></script>
 </body>
 </html>
