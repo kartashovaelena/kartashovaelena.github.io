@@ -107,7 +107,7 @@ HASH=$(md5 -q assets/css/style.css | cut -c1-8)
 sed -i '' -E "s/style\.css\?v=[a-f0-9]+/style.css?v=$HASH/" index.html
 ```
 
-Сейчас: css `v=2d6e620d`, hero-slider `v=56adc38d`, menu `v=90271ec1`, video `v=0d309f67` (пересчитать после правок). Видео и картинки не версионируются.
+Сейчас: css `v=1c0d7b27`, hero-slider `v=56adc38d`, menu `v=90271ec1`, video `v=0d309f67` (пересчитать после правок). Видео и картинки не версионируются.
 
 ## Видео
 
