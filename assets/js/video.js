@@ -12,6 +12,7 @@
   var player = document.getElementById("video-modal-player");
   var timeEl = document.querySelector("[data-video-time]");
   var closeBtn = dialog ? dialog.querySelector(".video-modal__close") : null;
+  var hint = dialog ? dialog.querySelector(".video-modal__hint") : null;
   if (!figure || !preview || !openBtn || !dialog || !player) return;
 
   var loaded = false;
@@ -95,7 +96,6 @@
     startRect = figure.getBoundingClientRect();
     preview.pause();
     previewVisible = false;
-    document.body.classList.add("video-open");
     figure.style.visibility = "hidden";
 
     if (typeof dialog.showModal === "function") dialog.showModal();
@@ -106,6 +106,18 @@
     var p = player.play();
     if (p && p.catch) p.catch(function () {});
     if (closeBtn) closeBtn.focus({ preventScroll: true });
+
+    if (hint) {
+      hint.getAnimations().forEach(function (a) { a.cancel(); });
+      hint.style.opacity = "";
+    }
+
+    if (hint && !reduce.matches) {
+      hint.animate(
+        [{ opacity: 0, transform: "translateY(4px)" }, { opacity: 1, transform: "none" }],
+        { duration: 200, delay: OPEN_MS * 0.5, easing: "ease-out", fill: "both" }
+      );
+    }
 
     if (reduce.matches || !startRect) return;
     var finalRect = player.getBoundingClientRect();
@@ -124,6 +136,15 @@
       closing = false;
       if (typeof dialog.close === "function") dialog.close();
       else dialog.removeAttribute("open");
+    }
+
+    if (hint) {
+      hint.getAnimations().forEach(function (a) { a.cancel(); });
+      hint.style.opacity = "";
+    }
+
+    if (hint && !reduce.matches) {
+      hint.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 120, fill: "both" });
     }
 
     if (reduce.matches || !startRect) {
@@ -164,7 +185,6 @@
   dialog.addEventListener("close", function () {
     player.pause();
     player.currentTime = 0;
-    document.body.classList.remove("video-open");
     figure.style.visibility = "";
     previewVisible = true;
     playPreview();
