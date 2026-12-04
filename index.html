@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="assets/css/style.css?v=6cc0da75">
+  <link rel="stylesheet" href="assets/css/style.css?v=2d6e620d">
 </head>
 <body>
   <header class="site-header" data-site-header>
@@ -34,7 +34,7 @@
         <li class="nav__item nav__item--has-sub">
           <button class="nav__link" type="button" aria-expanded="false">
             Работы
-            <svg class="icon icon--16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 9 12 16 5 9"/></svg>
+            <span class="icon icon--16 icon-mask icon-mask--chevron-down" aria-hidden="true"></span>
           </button>
           <ul class="nav__dropdown">
             <li><a href="#available">Картины в наличии</a></li>
@@ -52,12 +52,12 @@
     <div class="header__actions">
       <a class="btn btn--sm btn--nav" href="https://t.me/nukyhelenuky" target="_blank" rel="noopener noreferrer">
         Связаться
-        <svg class="icon icon--16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2.45 11.78 14.45 6.62c1.14-.5 2.28-.96 3.42-1.4 1.06-.42 1.73-.5 2.4-.28.6.2.98.6 1.2 1.2.28.8.2 1.9-.12 3.34l-2.36 11.14c-.26 1.2-.9 1.5-1.9.94l-4.9-3.6-2.36 2.28c-.26.26-.48.48-.98.48l.36-5 9.1-8.22c.4-.36-.08-.56-.6-.2L5.9 14.6 2.2 13.44c-1.06-.34-1.08-1.06.24-1.66Z"/></svg>
+        <span class="icon icon--16 icon-mask icon-mask--telegram" aria-hidden="true"></span>
       </a>
 
       <button class="menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-menu">
         <span class="menu-toggle__label">Меню</span>
-        <svg class="icon icon--20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true"><path d="M3 9h18M3 15h18"/></svg>
+        <span class="icon icon--20 icon-mask icon-mask--menu" aria-hidden="true"></span>
       </button>
     </div>
   </header>
@@ -70,7 +70,7 @@
       </a>
       <button class="mobile-menu__close" type="button" aria-label="Закрыть меню">
         <span class="mobile-menu__close-label">Меню</span>
-        <svg class="icon icon--20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
+        <span class="icon icon--20 icon-mask icon-mask--menu-close" aria-hidden="true"></span>
       </button>
     </div>
 
@@ -79,7 +79,7 @@
         <li class="mobile-menu__item">
           <button class="mobile-menu__link mobile-menu__toggle" type="button" aria-expanded="false">
             Работы
-            <svg class="icon icon--20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 9 12 16 5 9"/></svg>
+            <span class="icon icon--20 icon-mask icon-mask--chevron-down" aria-hidden="true"></span>
           </button>
           <ul class="mobile-menu__sub">
             <li><a href="#available">Картины в наличии</a></li>
@@ -124,7 +124,7 @@
 
       <a class="btn btn--dark btn--block" href="https://t.me/nukyhelenuky" target="_blank" rel="noopener noreferrer">
         Связаться
-        <svg class="icon icon--16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2.45 11.78 14.45 6.62c1.14-.5 2.28-.96 3.42-1.4 1.06-.42 1.73-.5 2.4-.28.6.2.98.6 1.2 1.2.28.8.2 1.9-.12 3.34l-2.36 11.14c-.26 1.2-.9 1.5-1.9.94l-4.9-3.6-2.36 2.28c-.26.26-.48.48-.98.48l.36-5 9.1-8.22c.4-.36-.08-.56-.6-.2L5.9 14.6 2.2 13.44c-1.06-.34-1.08-1.06.24-1.66Z"/></svg>
+        <span class="icon icon--16 icon-mask icon-mask--telegram" aria-hidden="true"></span>
       </a>
     </div>
   </div>
@@ -146,10 +146,10 @@
     </div>
 
     <button class="hero__arrow hero__arrow--prev" type="button" aria-label="Предыдущий слайд">
-      <svg class="icon icon--24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg>
+      <span class="icon icon--24 icon-mask icon-mask--chevron-left" aria-hidden="true"></span>
     </button>
     <button class="hero__arrow hero__arrow--next" type="button" aria-label="Следующий слайд">
-      <svg class="icon icon--24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg>
+      <span class="icon icon--24 icon-mask icon-mask--chevron-right" aria-hidden="true"></span>
     </button>
 
     <div class="hero__bottom">
@@ -160,8 +160,8 @@
 
       <div class="player" data-player>
         <button class="player__toggle" type="button" aria-label="Пауза" data-player-toggle>
-          <svg class="player__icon player__icon--pause" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 3.33v9.34M10 3.33v9.34"/></svg>
-          <svg class="player__icon player__icon--play" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" hidden><path d="M5.5 3.6v8.8L12.4 8z"/></svg>
+          <span class="icon player__icon player__icon--pause icon-mask icon-mask--pause-16" aria-hidden="true"></span>
+          <span class="icon player__icon player__icon--play icon-mask icon-mask--play-16" aria-hidden="true" hidden></span>
         </button>
 
         <div class="player__steps" role="group" aria-label="Слайды">
@@ -174,7 +174,7 @@
 
       <a class="btn btn--md hero__cta" href="https://t.me/nukyhelenuky" target="_blank" rel="noopener noreferrer">
         Связаться
-        <svg class="icon icon--16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2.45 11.78 14.45 6.62c1.14-.5 2.28-.96 3.42-1.4 1.06-.42 1.73-.5 2.4-.28.6.2.98.6 1.2 1.2.28.8.2 1.9-.12 3.34l-2.36 11.14c-.26 1.2-.9 1.5-1.9.94l-4.9-3.6-2.36 2.28c-.26.26-.48.48-.98.48l.36-5 9.1-8.22c.4-.36-.08-.56-.6-.2L5.9 14.6 2.2 13.44c-1.06-.34-1.08-1.06.24-1.66Z"/></svg>
+        <span class="icon icon--16 icon-mask icon-mask--telegram" aria-hidden="true"></span>
       </a>
 
       <figure class="hero__video" data-duration="23">
@@ -184,7 +184,7 @@
         </video>
         <button class="hero__video-btn" type="button" aria-haspopup="dialog" aria-controls="video-modal" aria-label="Смотреть видео о процессе">
           <span class="hero__video-pill">
-            <svg class="icon icon--16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M5.5 3.6v8.8L12.4 8z"/></svg>
+            <span class="icon icon--16 icon-mask icon-mask--play-16" aria-hidden="true"></span>
             <span class="hero__video-time" data-video-time>23с</span>
           </span>
         </button>
@@ -231,7 +231,7 @@
         <p class="site-footer__author">Дизайн и код: <a href="https://t.me/fedoroj" target="_blank" rel="noopener noreferrer">Сергей Фёдоров</a></p>
         <a class="site-footer__top" href="#top">
           Вернуться наверх
-          <svg class="icon icon--14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+          <span class="icon icon--14 icon-mask icon-mask--chevron-up" aria-hidden="true"></span>
         </a>
       </div>
     </div>
@@ -239,7 +239,7 @@
 
   <dialog class="video-modal" id="video-modal" aria-label="Видео о процессе">
     <button class="video-modal__close" type="button" aria-label="Закрыть видео">
-      <svg class="icon icon--24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
+      <span class="icon icon--24 icon-mask icon-mask--menu-close" aria-hidden="true"></span>
     </button>
     <video class="video-modal__player" id="video-modal-player" controls playsinline preload="metadata" data-src="assets/video/ek-process.mp4"></video>
   </dialog>

@@ -73,6 +73,27 @@ design/                    макеты/скриншоты/харнессы — 
 | 393 / 375 | мобилка: бургер, CTA на всю ширину |
 | 320 | мобилка + заголовок 28 |
 
+## Типографика и иконки
+
+Значения сверены через Desktop Bridge (`figma_get_status` + `figma_execute`), в файле они заданы в процентах:
+
+| Элемент | Кегль | line-height | letter-spacing | В CSS |
+|---|---|---|---|---|
+| H1 hero | 32 | 90% | −1% (−0.32px) | 32px / 0.9 / −0.01em |
+| Текст hero | 16 | 130% | 0% | 16px / 1.3 |
+| Меню | 18 | 130% (23.4px) | 1% (0.18px) | 18px / 1.3 / 0.01em |
+| Логотип | 24 (моб. 18) | 130% | 5% (1.2px / 0.9px) | 24 / 18, tracking 1.2px / 0.05em |
+| «МЕНЮ» | 18 | 130% | 5% | 18px / 0.05em |
+| Кнопки | 18 | 130% | 0% | 18px / 1.3 |
+| Футер: имя | 20 / 500 | 130% | 0.2px | 20px / 0.2px |
+| Футер: текст | 16 | 130% | 0% | 16px / 1.3 |
+
+Иконки берутся **только** со страницы `icons` и экспортированы через мост (`exportAsync`, SVG) в `assets/icons/ui/`: ChevronDown/Left/Right/UpOutline, MenuDefault, MenuClose, Telegram, TelegramColored, MailFill, MailOutline, Vk, Avito, PlayFill16, PauseOutline16. Монохромные подключаются как CSS-маска (`--icon-mask` + `currentColor`), чтобы цвет наследовался от кнопки; цветные (TelegramColored, Vk, Avito) — как `<img>`. Своих нарисованных иконок нет.
+
+## Desktop Bridge
+
+Локальный MCP `figma-console-mcp` из `~/.config/opencode/opencode.json` работает через плагин Figma Desktop Bridge (WS 9223). Если в сессии инструменты `figma-console` не появились — проверить `~/.local/share/opencode/log/opencode.log` на `ENOTEMPTY` в `~/.npm/_npx/*` (лечится удалением кэш-папки) и перезапустить OpenCode.
+
 ## Футер
 
 Белый, по центру: аватар 44, имя 20px/500 uppercase, подпись 16px шириной 272, ряд ссылок 16px gap 24, разделитель `#e5e5e5`, затем копирайт 16px «© Елена Карташова, 2026–2027…», «Дизайн и код: Сергей Фёдоров» и «Вернуться наверх» — обе с пунктирным подчёркиванием `rgba(0,0,0,.4)`. Год конца диапазона считает `menu.js`: `new Date().getFullYear() + 1`, начало зафиксировано на 2026.
@@ -86,7 +107,7 @@ HASH=$(md5 -q assets/css/style.css | cut -c1-8)
 sed -i '' -E "s/style\.css\?v=[a-f0-9]+/style.css?v=$HASH/" index.html
 ```
 
-Сейчас: css `v=6cc0da75`, hero-slider `v=56adc38d`, menu `v=90271ec1`, video `v=0d309f67` (пересчитать после правок). Видео и картинки не версионируются.
+Сейчас: css `v=2d6e620d`, hero-slider `v=56adc38d`, menu `v=90271ec1`, video `v=0d309f67` (пересчитать после правок). Видео и картинки не версионируются.
 
 ## Видео
 
