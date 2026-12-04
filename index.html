@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="assets/css/style.css?v=6e7d0082">
+  <link rel="stylesheet" href="assets/css/style.css?v=73725e12">
 </head>
 <body>
   <a class="skip-link" href="#main">Перейти к содержанию</a>
@@ -36,7 +36,7 @@
         <li class="nav__item nav__item--has-sub">
           <button class="nav__link" type="button" aria-expanded="false">
             Работы
-            <img class="icon icon--auto" src="assets/icons/ui/chevron-down.svg" alt="" width="16" height="16">
+            <span class="icon icon--16 icon-mask icon-mask--chevron-down" aria-hidden="true"></span>
           </button>
           <ul class="nav__dropdown">
             <li><a href="#available">Картины в наличии</a></li>
@@ -54,12 +54,12 @@
     <div class="header__actions">
       <a class="btn btn--sm btn--nav" aria-label="Связаться в Telegram" href="https://t.me/nukyhelenuky" target="_blank" rel="noopener noreferrer">
         Связаться
-        <img class="icon icon--invert" src="assets/icons/ui/telegram.svg" alt="" width="16" height="16">
+        <span class="icon icon--16 icon-mask icon-mask--telegram" aria-hidden="true"></span>
       </a>
 
       <button class="menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-menu">
         <span class="menu-toggle__label">Меню</span>
-        <img class="icon icon--auto" src="assets/icons/ui/menu.svg" alt="" width="20" height="20">
+        <span class="icon icon--20 icon-mask icon-mask--menu" aria-hidden="true"></span>
       </button>
     </div>
   </header>
@@ -72,7 +72,7 @@
       </a>
       <button class="mobile-menu__close" type="button" aria-label="Закрыть меню">
         <span class="mobile-menu__close-label">Меню</span>
-        <img class="icon" src="assets/icons/ui/menu-close.svg" alt="" width="20" height="20">
+        <span class="icon icon--20 icon-mask icon-mask--menu-close" aria-hidden="true"></span>
       </button>
     </div>
 
@@ -81,7 +81,7 @@
         <li class="mobile-menu__item">
           <button class="mobile-menu__link mobile-menu__toggle" type="button" aria-expanded="false">
             Работы
-            <img class="icon" src="assets/icons/ui/chevron-down.svg" alt="" width="20" height="20">
+            <span class="icon icon--20 icon-mask icon-mask--chevron-down" aria-hidden="true"></span>
           </button>
           <ul class="mobile-menu__sub">
             <li><a href="#available">Картины в наличии</a></li>
@@ -126,7 +126,7 @@
 
       <a class="btn btn--dark btn--block" aria-label="Связаться в Telegram" href="https://t.me/nukyhelenuky" target="_blank" rel="noopener noreferrer">
         Связаться
-        <img class="icon icon--invert" src="assets/icons/ui/telegram.svg" alt="" width="16" height="16">
+        <span class="icon icon--16 icon-mask icon-mask--telegram" aria-hidden="true"></span>
       </a>
     </div>
   </div>
@@ -149,10 +149,10 @@
     </div>
 
     <button class="hero__arrow hero__arrow--prev" type="button" aria-label="Предыдущий слайд">
-      <img class="icon icon--invert" src="assets/icons/ui/chevron-left.svg" alt="" width="24" height="24">
+      <span class="icon icon--24 icon-mask icon-mask--chevron-left" aria-hidden="true"></span>
     </button>
     <button class="hero__arrow hero__arrow--next" type="button" aria-label="Следующий слайд">
-      <img class="icon icon--invert" src="assets/icons/ui/chevron-right.svg" alt="" width="24" height="24">
+      <span class="icon icon--24 icon-mask icon-mask--chevron-right" aria-hidden="true"></span>
     </button>
 
     <div class="hero__bottom">
@@ -163,8 +163,8 @@
 
       <div class="player" data-player>
         <button class="player__toggle" type="button" aria-label="Пауза" data-player-toggle>
-          <img class="icon player__icon player__icon--pause icon--invert" src="assets/icons/ui/pause-16.svg" alt="" width="16" height="16">
-          <img class="icon player__icon player__icon--play icon--invert" src="assets/icons/ui/play-16.svg" alt="" width="16" height="16" hidden>
+          <span class="icon player__icon player__icon--pause icon-mask icon-mask--pause-16" aria-hidden="true"></span>
+          <span class="icon player__icon player__icon--play icon-mask icon-mask--play-16 is-hidden" aria-hidden="true"></span>
         </button>
 
         <div class="player__steps" role="group" aria-label="Слайды">
@@ -177,7 +177,7 @@
 
       <a class="btn btn--md hero__cta" aria-label="Связаться в Telegram" href="https://t.me/nukyhelenuky" target="_blank" rel="noopener noreferrer">
         Связаться
-        <img class="icon" src="assets/icons/ui/telegram.svg" alt="" width="16" height="16">
+        <span class="icon icon--16 icon-mask icon-mask--telegram" aria-hidden="true"></span>
       </a>
 
       <figure class="hero__video" data-duration="23">
@@ -187,7 +187,7 @@
         </video>
         <button class="hero__video-btn" type="button" aria-haspopup="dialog" aria-controls="video-modal" aria-label="Смотреть видео о процессе">
           <span class="hero__video-pill">
-            <img class="icon icon--invert" src="assets/icons/ui/play-16.svg" alt="" width="16" height="16">
+            <span class="icon icon--16 icon-mask icon-mask--play-16" aria-hidden="true"></span>
             <span class="hero__video-time" data-video-time>23с</span>
           </span>
         </button>
@@ -233,7 +233,7 @@
         <p class="site-footer__author">Дизайн и код: <a href="https://t.me/fedoroj" target="_blank" rel="noopener noreferrer">Сергей Фёдоров</a></p>
         <a class="site-footer__top" href="#top">
           Вернуться наверх
-          <img class="icon" src="assets/icons/ui/chevron-up.svg" alt="" width="14" height="14">
+          <span class="icon icon--14 icon-mask icon-mask--chevron-up" aria-hidden="true"></span>
         </a>
       </div>
     </div>
@@ -241,14 +241,14 @@
 
   <dialog class="video-modal" id="video-modal" aria-label="Видео о процессе" aria-describedby="video-modal-hint">
     <button class="video-modal__close" type="button" aria-label="Закрыть видео">
-      <img class="icon icon--invert" src="assets/icons/ui/menu-close.svg" alt="" width="24" height="24">
+      <span class="icon icon--24 icon-mask icon-mask--menu-close" aria-hidden="true"></span>
     </button>
     <video class="video-modal__player" id="video-modal-player" controls playsinline preload="metadata" data-src="assets/video/ek-process.mp4"></video>
     <p class="video-modal__hint" id="video-modal-hint">Видео со звуком</p>
   </dialog>
 
   <script src="assets/js/menu.js?v=282018c1" defer></script>
-  <script src="assets/js/hero-slider.js?v=56adc38d" defer></script>
+  <script src="assets/js/hero-slider.js?v=75424f37" defer></script>
   <script src="assets/js/video.js?v=77dde2cd" defer></script>
 </body>
 </html>

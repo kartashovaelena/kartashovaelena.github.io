@@ -35,8 +35,8 @@
   function updateToggle() {
     if (!toggle) return;
     toggle.setAttribute("aria-label", playing ? "Пауза" : "Воспроизвести");
-    if (iconPause) iconPause.toggleAttribute("hidden", !playing);
-    if (iconPlay) iconPlay.toggleAttribute("hidden", playing);
+    if (iconPause) iconPause.classList.toggle("is-hidden", !playing);
+    if (iconPlay) iconPlay.classList.toggle("is-hidden", playing);
   }
 
   function go(target) {

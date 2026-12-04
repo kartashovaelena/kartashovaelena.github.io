@@ -81,8 +81,11 @@ design/                    макеты/скриншоты/харнессы — 
 - Фокус-ринг: `outline: 2px solid currentColor`, offset 3px (+2px белый у skip-link).
 - Зоны нажатия точек плеера — 16×24px при видимой точке 8px (WCAG 2.5.8), поэтому пилюля стала 162px вместо 140 — осознанный размен в пользу доступности.
 - Типографика в `rem`, letter-spacing в `em`, `text-wrap: pretty` у абзацев; шапка с `min-height` и переносом меню, поэтому 200% текста и 512px ширины не дают наложений.
-- Модалка видео: `<dialog>` + `showModal`, возврат фокуса, анимация 300/200ms, reduced-motion отключает.
-- Lighthouse (локально): Accessibility 100, Best Practices 100, SEO 100, замечаний нет.
+- Модалка видео: `<dialog>` + `showModal`, возврат фокуса, вход 350ms (scale .98), выход 200ms (scale .99), `overscroll-behavior: contain`, reduced-motion отключает.
+- Иконки — маски из SVG со страницы `icons` и `background-color: currentColor`, поэтому цвет наследуется от кнопки без отдельных ассетов/фильтров.
+- Смена play/pause кросс-фейдом 300ms (opacity + scale .25→1 + blur), кнопки жмутся scale .96/150ms.
+- 404: «Страница не найдена», объяснение и кнопка «Вернуться на главную».
+- Lighthouse (локально): главная и 404 — Accessibility 100, Best Practices 100, SEO 100, замечаний нет.
 
 ## Ссылки и hover
 
@@ -124,7 +127,7 @@ HASH=$(md5 -q assets/css/style.css | cut -c1-8)
 sed -i '' -E "s/style\.css\?v=[a-f0-9]+/style.css?v=$HASH/" index.html
 ```
 
-Сейчас: css `v=6e7d0082`, hero-slider `v=56adc38d`, menu `v=282018c1`, video `v=77dde2cd` (пересчитать после правок). Видео и картинки не версионируются.
+Сейчас: css `v=73725e12`, hero-slider `v=75424f37`, menu `v=282018c1`, video `v=77dde2cd` (пересчитать после правок). Видео и картинки не версионируются.
 
 ## Видео
 
