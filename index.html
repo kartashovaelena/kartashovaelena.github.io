@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="assets/css/style.css?v=91b13641">
+  <link rel="stylesheet" href="assets/css/style.css?v=fe8408dc">
 </head>
 <body>
   <a class="skip-link" href="#main">Перейти к содержанию</a>
@@ -48,6 +48,13 @@
         <li class="nav__item"><a class="nav__link" href="#contacts">Контакты</a></li>
         <li class="nav__item"><a class="nav__link" href="#">Пункт меню</a></li>
         <li class="nav__item"><a class="nav__link" href="#">Пункт меню</a></li>
+        <li class="nav__item nav__item--has-sub nav__item--more" hidden>
+          <button class="nav__link" type="button" aria-expanded="false">
+            Ещё
+            <span class="icon icon--16 icon-mask icon-mask--dots" aria-hidden="true"></span>
+          </button>
+          <ul class="nav__dropdown nav__dropdown--right" data-nav-more></ul>
+        </li>
       </ul>
     </nav>
 
@@ -235,7 +242,7 @@
         <p class="site-footer__author">Дизайн и код: <a href="https://t.me/fedoroj" target="_blank" rel="noopener noreferrer">Сергей Фёдоров</a></p>
         <a class="site-footer__top" href="#top">
           Вернуться наверх
-          <span class="icon icon--14 icon-mask icon-mask--chevron-up" aria-hidden="true"></span>
+          <span class="icon icon--16 icon-mask icon-mask--arrow-up-16" aria-hidden="true"></span>
         </a>
       </div>
     </div>
@@ -249,7 +256,7 @@
     <p class="video-modal__hint" id="video-modal-hint">Видео со звуком</p>
   </dialog>
 
-  <script src="assets/js/menu.js?v=282018c1" defer></script>
+  <script src="assets/js/menu.js?v=71d3699f" defer></script>
   <script src="assets/js/hero-slider.js?v=75424f37" defer></script>
   <script src="assets/js/video.js?v=77dde2cd" defer></script>
 </body>

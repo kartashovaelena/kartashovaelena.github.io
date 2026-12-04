@@ -11,6 +11,47 @@
   var closeBtn = menu ? menu.querySelector(".mobile-menu__close") : null;
   var accordion = menu ? menu.querySelector(".mobile-menu__toggle") : null;
 
+  /* ---------- Меню: скрываем не влезшие пункты в «Ещё» ---------- */
+
+  var nav = document.querySelector(".nav");
+  var navList = nav ? nav.querySelector(".nav__list") : null;
+  var navItems = navList ? Array.prototype.slice.call(navList.querySelectorAll(".nav__item:not(.nav__item--more)")) : [];
+  var moreItem = navList ? navList.querySelector(".nav__item--more") : null;
+  var moreList = moreItem ? moreItem.querySelector("[data-nav-more]") : null;
+
+  function layoutNav() {
+    if (!navList || !moreItem || !navItems.length) return;
+    var w = window.innerWidth;
+    var light = header && header.classList.contains("is-light");
+    var maxReal;
+
+    if (w >= 1280) maxReal = navItems.length;
+    else if (w >= 1024) maxReal = light ? 3 : 5;
+    else if (w >= 768) maxReal = light ? 1 : 3;
+    else maxReal = 0;
+
+    var hidden = [];
+    navItems.forEach(function (li, i) {
+      var isHidden = i >= maxReal;
+      li.hidden = isHidden;
+      if (isHidden) hidden.push(li);
+    });
+
+    moreList.textContent = "";
+    hidden.forEach(function (li) {
+      var link = li.querySelector("a");
+      if (!link) return;
+      var row = document.createElement("li");
+      var copy = document.createElement("a");
+      copy.href = link.getAttribute("href");
+      copy.textContent = link.textContent.trim();
+      row.appendChild(copy);
+      moreList.appendChild(row);
+    });
+
+    moreItem.hidden = hidden.length === 0 || maxReal === 0;
+  }
+
   /* ---------- Состояния шапки ---------- */
 
   var headerH = header ? header.offsetHeight : 84;
@@ -20,13 +61,17 @@
     var y = window.scrollY || document.documentElement.scrollTop;
     var heroH = hero ? hero.offsetHeight : 0;
     header.classList.toggle("is-light", y >= heroH - headerH);
+    layoutNav();
   }
 
   updateHeader();
+  layoutNav();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(layoutNav);
   window.addEventListener("scroll", updateHeader, { passive: true });
   window.addEventListener("resize", function () {
     headerH = header ? header.offsetHeight : 84;
     updateHeader();
+    layoutNav();
   });
 
   /* ---------- Мобильное меню ---------- */

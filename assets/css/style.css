@@ -124,6 +124,8 @@ button:focus-visible {
 .icon-mask--menu-close { --icon-mask: url("../icons/ui/menu-close.svg"); }
 .icon-mask--play-16 { --icon-mask: url("../icons/ui/play-16.svg"); }
 .icon-mask--pause-16 { --icon-mask: url("../icons/ui/pause-16.svg"); }
+.icon-mask--dots { --icon-mask: url("../icons/ui/dots-horizontal.svg"); }
+.icon-mask--arrow-up-16 { --icon-mask: url("../icons/ui/arrow-up-16.svg"); }
 
 /* ---------- Кнопки ---------- */
 
@@ -361,6 +363,11 @@ button:focus-visible {
   opacity: 1;
   visibility: visible;
   transform: translateY(0);
+}
+
+.nav__dropdown--right {
+  left: auto;
+  right: -16px;
 }
 
 .nav__dropdown a {
@@ -680,10 +687,10 @@ body.menu-open .mobile-menu {
   bottom: 0;
   z-index: 4;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-columns: auto 1fr;
   grid-template-areas:
-    "content player video"
-    "cta player video";
+    "content video"
+    "cta video";
   align-items: end;
   column-gap: 24px;
   row-gap: 24px;
@@ -722,9 +729,10 @@ body.menu-open .mobile-menu {
 }
 
 .player {
-  grid-area: player;
-  justify-self: center;
-  align-self: end;
+  position: absolute;
+  left: 50%;
+  bottom: var(--pad);
+  transform: translateX(-50%);
   display: flex;
   align-items: center;
   gap: 8px;
@@ -1217,29 +1225,9 @@ body.menu-open .mobile-menu {
 
 /* ---------- Планшет ---------- */
 
-@media (max-width: 1279px) {
-  .brand__name {
-    font-size: 20px;
-    letter-spacing: 1px;
-  }
-
-  .nav__list {
-    gap: 16px;
-  }
-
-  .hero__content {
-    width: 340px;
-  }
-
-  .hero__video {
-    width: 110px;
-    height: 196px;
-  }
-}
-
 /* ---------- Узкий планшет и мобилка ---------- */
 
-@media (max-width: 900px) {
+@media (max-width: 767px) {
   :root {
     --header-h: 60px;
   }
@@ -1295,6 +1283,12 @@ body.menu-open .mobile-menu {
     column-gap: 16px;
     row-gap: 12px;
     padding: 16px;
+  }
+
+  .player {
+    position: static;
+    transform: none;
+    justify-self: start;
   }
 
   .hero__content {
