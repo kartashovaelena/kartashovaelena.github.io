@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="assets/css/style.css?v=1aae8bce">
+  <link rel="stylesheet" href="assets/css/style.css?v=d36d9e05">
 </head>
 <body>
   <header class="site-header" data-site-header>
@@ -237,15 +237,16 @@
     </div>
   </footer>
 
-  <dialog class="video-modal" id="video-modal" aria-label="Видео о процессе">
+  <dialog class="video-modal" id="video-modal" aria-label="Видео о процессе" aria-describedby="video-modal-hint">
     <button class="video-modal__close" type="button" aria-label="Закрыть видео">
       <span class="icon icon--24 icon-mask icon-mask--menu-close" aria-hidden="true"></span>
     </button>
     <video class="video-modal__player" id="video-modal-player" controls playsinline preload="metadata" data-src="assets/video/ek-process.mp4"></video>
+    <p class="video-modal__hint" id="video-modal-hint">Видео со звуком</p>
   </dialog>
 
   <script src="assets/js/menu.js?v=90271ec1" defer></script>
   <script src="assets/js/hero-slider.js?v=56adc38d" defer></script>
-  <script src="assets/js/video.js?v=0d309f67" defer></script>
+  <script src="assets/js/video.js?v=d34edc50" defer></script>
 </body>
 </html>

@@ -1,4 +1,7 @@
-/* Видео-тизер: превью крутится до клика, полное видео открывается в модалке */
+/* Видео-тизер и окно с полным роликом.
+   Поведение окна взято из личного сайта: ленивая загрузка полного файла,
+   закрытие по крестику / фону / Esc / концу ролика, fade + zoom при закрытии,
+   возврат фокуса на тизер и сброс времени. */
 
 (function () {
   "use strict";
@@ -9,6 +12,7 @@
   var dialog = document.getElementById("video-modal");
   var player = document.getElementById("video-modal-player");
   var timeEl = document.querySelector("[data-video-time]");
+  var closeBtn = dialog ? dialog.querySelector(".video-modal__close") : null;
   if (!figure || !preview || !openBtn || !dialog || !player) return;
 
   var loaded = false;
@@ -38,6 +42,30 @@
     setDuration(player.duration);
   });
 
+  /* Закрытие: на планшете/десктопе анимация, на телефоне и при reduced-motion сразу */
+  function closeVideo() {
+    if (!dialog.open || dialog.classList.contains("is-closing")) return;
+    var animated = window.matchMedia("(min-width: 768px)").matches &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!animated) {
+      dialog.close();
+      return;
+    }
+    dialog.classList.add("is-closing");
+    var finished = false;
+    var finish = function () {
+      if (finished) return;
+      finished = true;
+      window.clearTimeout(timer);
+      dialog.removeEventListener("animationend", onEnd);
+      dialog.classList.remove("is-closing");
+      dialog.close();
+    };
+    var onEnd = function (event) { if (event.target === dialog) finish(); };
+    dialog.addEventListener("animationend", onEnd);
+    var timer = window.setTimeout(finish, 500);
+  }
+
   openBtn.addEventListener("click", function () {
     if (!loaded) {
       var src = player.getAttribute("data-src");
@@ -54,33 +82,35 @@
     player.muted = false;
     var p = player.play();
     if (p && p.catch) p.catch(function () {});
-    var close = dialog.querySelector(".video-modal__close");
-    if (close) close.focus({ preventScroll: true });
+    if (closeBtn) closeBtn.focus({ preventScroll: true });
   });
 
-  function closeDialog() {
-    if (!dialog.open) return;
-    if (typeof dialog.close === "function") dialog.close();
-    else dialog.removeAttribute("open");
-  }
-
-  var closeBtn = dialog.querySelector(".video-modal__close");
-  if (closeBtn) closeBtn.addEventListener("click", closeDialog);
+  if (closeBtn) closeBtn.addEventListener("click", closeVideo);
 
   dialog.addEventListener("click", function (event) {
-    if (event.target === dialog) closeDialog();
+    if (event.target === dialog) closeVideo();
   });
 
-  dialog.addEventListener("cancel", function () {
-    player.pause();
+  /* Esc: перехватываем, чтобы закрыть с анимацией, а не нативно */
+  document.addEventListener("keydown", function (event) {
+    if (!dialog.open || event.key !== "Escape") return;
+    event.preventDefault();
+    closeVideo();
+  });
+
+  dialog.addEventListener("cancel", function (event) {
+    event.preventDefault();
+    closeVideo();
   });
 
   dialog.addEventListener("close", function () {
     player.pause();
+    player.currentTime = 0;
     playPreview();
+    if (openBtn) openBtn.focus({ preventScroll: true });
   });
 
-  player.addEventListener("ended", closeDialog);
+  player.addEventListener("ended", closeVideo);
 
   document.addEventListener("visibilitychange", function () {
     if (document.hidden) {
