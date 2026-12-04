@@ -30,13 +30,37 @@
 
   if (figure.dataset.duration) setDuration(parseFloat(figure.dataset.duration));
 
+  var previewVisible = true;
+
   function playPreview() {
-    if (document.hidden || dialog.open) return;
+    if (document.hidden || dialog.open || !previewVisible) return;
     var p = preview.play();
     if (p && p.catch) p.catch(function () {});
   }
 
   playPreview();
+
+  /* Автоплей может быть заблокирован — пробуем снова после первого действия */
+  function retryPreview() {
+    playPreview();
+    ["pointerdown", "keydown", "touchstart"].forEach(function (type) {
+      document.removeEventListener(type, retryPreview);
+    });
+  }
+  ["pointerdown", "keydown", "touchstart"].forEach(function (type) {
+    document.addEventListener(type, retryPreview, { passive: true });
+  });
+
+  /* Не крутим превью за пределами экрана: экономит CPU и батарею */
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        previewVisible = entry.isIntersecting;
+        if (previewVisible) playPreview();
+        else preview.pause();
+      });
+    }, { rootMargin: "200px" }).observe(figure);
+  }
 
   player.addEventListener("loadedmetadata", function () {
     setDuration(player.duration);

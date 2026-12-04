@@ -18,7 +18,6 @@
   function updateHeader() {
     if (!header) return;
     var y = window.scrollY || document.documentElement.scrollTop;
-    header.classList.toggle("is-scrolled", y > headerH);
     var heroH = hero ? hero.offsetHeight : 0;
     header.classList.toggle("is-light", y >= heroH - headerH);
   }

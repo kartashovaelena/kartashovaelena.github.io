@@ -24,6 +24,7 @@ html {
 
 body {
   min-height: 100%;
+  -webkit-tap-highlight-color: transparent;
   margin: 0;
   background: var(--white);
   color: var(--black);
@@ -141,19 +142,22 @@ button:focus-visible {
   padding: 0 24px;
 }
 
-.btn:hover,
 .btn:focus-visible {
   transform: translateY(-1px);
 }
 
-.btn--md:hover,
-.btn--md:focus-visible {
-  background: rgba(255, 255, 255, 0.86);
-}
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover {
+    transform: translateY(-1px);
+  }
 
-.btn--dark:hover,
-.btn--dark:focus-visible {
-  background: #1a1a1a;
+  .btn--md:hover {
+    background: rgba(255, 255, 255, 0.86);
+  }
+
+  .btn--dark:hover {
+    background: #1a1a1a;
+  }
 }
 
 /* ---------- Шапка ---------- */
@@ -201,7 +205,12 @@ button:focus-visible {
   transition: opacity 0.2s var(--ease);
 }
 
-.brand:hover,
+@media (hover: hover) and (pointer: fine) {
+  .brand:hover {
+    opacity: 0.84;
+  }
+}
+
 .brand:focus-visible {
   opacity: 0.84;
 }
@@ -254,7 +263,40 @@ button:focus-visible {
   transition: border-color 0.2s var(--ease), opacity 0.2s var(--ease);
 }
 
-.nav__item:hover > .nav__link,
+@media (hover: hover) and (pointer: fine) {
+  .nav__item:hover > .nav__link {
+    border-bottom-color: currentColor;
+    opacity: 1;
+  }
+
+  .nav__item--has-sub:hover > .nav__link .icon {
+    transform: rotate(180deg);
+  }
+
+  .nav__item--has-sub:hover .nav__dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .nav__dropdown a:hover {
+    background: rgba(0, 0, 0, 0.05);
+  }
+
+  .social-tile:hover {
+    border-color: rgba(0, 0, 0, 0.4);
+    background: rgba(0, 0, 0, 0.03);
+  }
+
+  .player__toggle:hover {
+    background: rgba(255, 255, 255, 0.28);
+  }
+
+  .video-modal__close:hover {
+    background: rgba(0, 0, 0, 0.85);
+  }
+}
+
 .nav__item:focus-within > .nav__link {
   border-bottom-color: currentColor;
   opacity: 1;
@@ -264,7 +306,6 @@ button:focus-visible {
   transition: transform 0.2s var(--ease);
 }
 
-.nav__item--has-sub:hover > .nav__link .icon,
 .nav__item--has-sub:focus-within > .nav__link .icon {
   transform: rotate(180deg);
 }
@@ -287,7 +328,6 @@ button:focus-visible {
   transition: opacity 0.14s var(--ease), transform 0.14s var(--ease), visibility 0.14s;
 }
 
-.nav__item--has-sub:hover .nav__dropdown,
 .nav__item--has-sub:focus-within .nav__dropdown {
   opacity: 1;
   visibility: visible;
@@ -303,7 +343,6 @@ button:focus-visible {
   transition: background-color 0.15s var(--ease);
 }
 
-.nav__dropdown a:hover,
 .nav__dropdown a:focus-visible {
   background: rgba(0, 0, 0, 0.05);
 }
@@ -316,33 +355,21 @@ button:focus-visible {
 }
 
 .btn--nav {
-  background: var(--white);
-  color: var(--black);
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(-4px);
-  transition: opacity 0.25s var(--ease), visibility 0.25s, transform 0.25s var(--ease), background-color 0.2s var(--ease), color 0.2s var(--ease);
-}
-
-.site-header.is-scrolled .btn--nav {
-  opacity: 1;
-  visibility: visible;
-  transform: none;
-}
-
-.btn--nav:hover,
-.btn--nav:focus-visible {
-  transform: translateY(-1px);
-}
-
-.site-header.is-light .btn--nav {
+  display: none;
   background: var(--black);
   color: var(--white);
 }
 
-.site-header.is-light .btn--nav:hover {
-  background: #1a1a1a;
+.site-header.is-light .btn--nav {
+  display: inline-flex;
 }
+
+/* Пока кнопки нет — меню прижато к правому краю */
+.site-header:not(.is-light) .nav {
+  grid-column: 2 / -1;
+  justify-self: end;
+}
+
 
 .menu-toggle {
   display: none;
@@ -512,11 +539,6 @@ body.menu-open .mobile-menu {
   transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease);
 }
 
-.social-tile:hover {
-  border-color: rgba(0, 0, 0, 0.4);
-  background: rgba(0, 0, 0, 0.03);
-}
-
 .social-tile img {
   width: 24px;
   height: 24px;
@@ -578,20 +600,29 @@ body.menu-open .mobile-menu {
   width: 48px;
   height: 48px;
   padding: 0;
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  border: 0;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.12);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  background: none;
   color: var(--white);
   cursor: pointer;
   transform: translateY(-50%);
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.3));
   transition: background-color 0.2s var(--ease), opacity 0.2s var(--ease);
 }
 
-.hero__arrow:hover,
-.hero__arrow:focus-visible {
-  background: rgba(255, 255, 255, 0.2);
+@media (hover: hover) and (pointer: fine) {
+  .hero__arrow:hover {
+    background: rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+  }
+}
+
+.hero__arrow:focus-visible,
+.hero__arrow:active {
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
 }
 
 .hero__arrow--prev {
@@ -677,10 +708,6 @@ body.menu-open .mobile-menu {
   transition: background-color 0.2s var(--ease);
 }
 
-.player__toggle:hover {
-  background: rgba(255, 255, 255, 0.28);
-}
-
 .player__icon {
   display: block;
   width: 16px;
@@ -762,30 +789,39 @@ body.menu-open .mobile-menu {
 .hero__video-pill {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  height: 28px;
-  padding: 0 10px;
+  height: 32px;
+  padding: 0 7px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 999px;
-  background: rgba(0, 0, 0, 0.35);
+  background: rgba(255, 255, 255, 0.2);
   -webkit-backdrop-filter: blur(4px);
   backdrop-filter: blur(4px);
   font-size: 16px;
   line-height: 1;
+  pointer-events: none;
 }
 
 .hero__video-time {
   display: inline-block;
   max-width: 40px;
+  margin-left: 6px;
   overflow: hidden;
   white-space: nowrap;
-  transition: max-width 0.25s var(--ease), opacity 0.2s var(--ease), margin-left 0.25s var(--ease);
+  transition: max-width 0.25s var(--ease), opacity 0.15s var(--ease), margin-left 0.25s var(--ease);
 }
 
-.hero__video-btn:hover .hero__video-time,
+@media (hover: hover) and (pointer: fine) {
+  .hero__video-btn:hover .hero__video-time {
+    max-width: 0;
+    opacity: 0;
+    margin-left: 0;
+  }
+}
+
 .hero__video-btn:focus-visible .hero__video-time {
   max-width: 0;
   opacity: 0;
-  margin-left: -4px;
+  margin-left: 0;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -872,14 +908,30 @@ body.menu-open .mobile-menu {
 .site-footer__links a,
 .site-footer__author a,
 .site-footer__top {
-  border-bottom: 1px dashed transparent;
-  transition: border-color 0.2s var(--ease), opacity 0.2s var(--ease);
+  text-decoration: underline dotted;
+  text-decoration-color: rgba(0, 0, 0, 0.4);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  /* Наведение мгновенное, возврат — за 750ms */
+  transition: color 750ms ease, text-decoration-color 750ms ease;
 }
 
-.site-footer__links a:hover,
-.site-footer__author a:hover,
-.site-footer__top:hover {
-  border-bottom-color: rgba(0, 0, 0, 0.4);
+@media (hover: hover) and (pointer: fine) {
+  .site-footer__links a:hover,
+  .site-footer__author a:hover,
+  .site-footer__top:hover {
+    color: var(--black);
+    text-decoration-style: solid;
+    text-decoration-color: var(--black);
+    transition-duration: 0ms;
+  }
+}
+
+.site-footer__links a:focus-visible,
+.site-footer__author a:focus-visible,
+.site-footer__top:focus-visible {
+  text-decoration-style: solid;
+  text-decoration-color: var(--black);
 }
 
 .site-footer__legal {
@@ -896,18 +948,11 @@ body.menu-open .mobile-menu {
   margin: 0;
 }
 
-.site-footer__author a {
-  border-bottom-style: dashed;
-  border-bottom-color: rgba(0, 0, 0, 0.4);
-}
-
 .site-footer__top {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   padding-bottom: 1px;
-  border-bottom-style: dashed;
-  border-bottom-color: rgba(0, 0, 0, 0.4);
 }
 
 /* ---------- Модалка видео ---------- */
@@ -963,7 +1008,6 @@ body.menu-open .mobile-menu {
   transition: background-color 0.2s var(--ease);
 }
 
-.video-modal__close:hover,
 .video-modal__close:focus-visible {
   background: rgba(0, 0, 0, 0.85);
 }
@@ -1072,7 +1116,8 @@ body.menu-open .mobile-menu {
     display: inline-flex;
   }
 
-  .btn--nav {
+  .btn--nav,
+  .site-header.is-light .btn--nav {
     display: none;
   }
 
