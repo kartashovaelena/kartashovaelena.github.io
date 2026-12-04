@@ -25,7 +25,9 @@
   function setDuration(seconds) {
     if (!timeEl) return;
     var text = formatDuration(seconds);
-    if (text) timeEl.textContent = text;
+    if (!text) return;
+    timeEl.textContent = text;
+    if (openBtn) openBtn.setAttribute("aria-label", "Смотреть видео о процессе, " + text);
   }
 
   if (figure.dataset.duration) setDuration(parseFloat(figure.dataset.duration));

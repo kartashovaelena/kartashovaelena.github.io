@@ -20,9 +20,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="assets/css/style.css?v=0016ea7b">
+  <link rel="stylesheet" href="assets/css/style.css?v=6e7d0082">
 </head>
 <body>
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+
   <header class="site-header" data-site-header>
     <a class="brand" href="/">
       <img class="brand__avatar" src="assets/img/avatar-ek.jpg" alt="" width="32" height="32">
@@ -50,7 +52,7 @@
     </nav>
 
     <div class="header__actions">
-      <a class="btn btn--sm btn--nav" href="https://t.me/nukyhelenuky" target="_blank" rel="noopener noreferrer">
+      <a class="btn btn--sm btn--nav" aria-label="Связаться в Telegram" href="https://t.me/nukyhelenuky" target="_blank" rel="noopener noreferrer">
         Связаться
         <img class="icon icon--invert" src="assets/icons/ui/telegram.svg" alt="" width="16" height="16">
       </a>
@@ -97,39 +99,40 @@
     <div class="mobile-menu__bottom">
       <ul class="mobile-menu__socials">
         <li>
-          <a class="social-tile" href="https://t.me/helenuky" target="_blank" rel="noopener noreferrer">
+          <a class="social-tile" aria-label="Канал в Telegram" href="https://t.me/helenuky" target="_blank" rel="noopener noreferrer">
             <img src="assets/icons/ui/telegram-colored.svg" alt="" width="24" height="24">
             <span>Канал</span>
           </a>
         </li>
         <li>
-          <a class="social-tile" href="mailto:lenka24.lk34@gmail.com">
+          <a class="social-tile" aria-label="Почта: написать письмо" href="mailto:lenka24.lk34@gmail.com">
             <img src="assets/icons/ui/mail.svg" alt="" width="24" height="24">
             <span>Почта</span>
           </a>
         </li>
         <li>
-          <a class="social-tile" href="https://vk.ru/kartashovaelenart" target="_blank" rel="noopener noreferrer">
+          <a class="social-tile" aria-label="Группа ВКонтакте" href="https://vk.ru/kartashovaelenart" target="_blank" rel="noopener noreferrer">
             <img src="assets/icons/ui/vk.svg" alt="" width="24" height="24">
             <span>Группа</span>
           </a>
         </li>
         <li>
-          <a class="social-tile" href="https://www.avito.ru/user/59639c4791173a082c0aa4af482d1f63/profile" target="_blank" rel="noopener noreferrer">
+          <a class="social-tile" aria-label="Профиль на Авито" href="https://www.avito.ru/user/59639c4791173a082c0aa4af482d1f63/profile" target="_blank" rel="noopener noreferrer">
             <img src="assets/icons/ui/avito.svg" alt="" width="24" height="24">
             <span>Авито</span>
           </a>
         </li>
       </ul>
 
-      <a class="btn btn--dark btn--block" href="https://t.me/nukyhelenuky" target="_blank" rel="noopener noreferrer">
+      <a class="btn btn--dark btn--block" aria-label="Связаться в Telegram" href="https://t.me/nukyhelenuky" target="_blank" rel="noopener noreferrer">
         Связаться
         <img class="icon icon--invert" src="assets/icons/ui/telegram.svg" alt="" width="16" height="16">
       </a>
     </div>
   </div>
 
-  <section class="hero" id="top" data-hero-slider aria-label="Галерея работ">
+  <main id="main">
+    <section class="hero" id="top" data-hero-slider aria-label="Галерея работ">
     <div class="hero__slides">
       <div class="hero__slide is-active">
         <img src="assets/img/covers/cover-1.jpg" alt="Елена Карташова с картиной на выставке" width="1280" height="960" fetchpriority="high" decoding="async" draggable="false">
@@ -172,7 +175,7 @@
         </div>
       </div>
 
-      <a class="btn btn--md hero__cta" href="https://t.me/nukyhelenuky" target="_blank" rel="noopener noreferrer">
+      <a class="btn btn--md hero__cta" aria-label="Связаться в Telegram" href="https://t.me/nukyhelenuky" target="_blank" rel="noopener noreferrer">
         Связаться
         <img class="icon" src="assets/icons/ui/telegram.svg" alt="" width="16" height="16">
       </a>
@@ -192,7 +195,6 @@
     </div>
   </section>
 
-  <main>
     <section class="placeholder" id="available">
       <p class="placeholder__text">Блок «Картины в наличии» в разработке</p>
     </section>
@@ -245,8 +247,8 @@
     <p class="video-modal__hint" id="video-modal-hint">Видео со звуком</p>
   </dialog>
 
-  <script src="assets/js/menu.js?v=1774707e" defer></script>
+  <script src="assets/js/menu.js?v=282018c1" defer></script>
   <script src="assets/js/hero-slider.js?v=56adc38d" defer></script>
-  <script src="assets/js/video.js?v=2d0efdc4" defer></script>
+  <script src="assets/js/video.js?v=77dde2cd" defer></script>
 </body>
 </html>

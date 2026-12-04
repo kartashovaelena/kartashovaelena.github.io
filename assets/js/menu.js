@@ -31,10 +31,18 @@
 
   /* ---------- Мобильное меню ---------- */
 
+  function setBackgroundInert(on) {
+    Array.prototype.forEach.call(body.children, function (el) {
+      if (el === menu || el.tagName === "SCRIPT") return;
+      el.inert = on;
+    });
+  }
+
   function openMenu() {
     body.classList.add("menu-open");
     menu.setAttribute("aria-hidden", "false");
     burger.setAttribute("aria-expanded", "true");
+    setBackgroundInert(true);
     if (closeBtn) closeBtn.focus({ preventScroll: true });
   }
 
