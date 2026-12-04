@@ -48,6 +48,12 @@
       "sourceType": "github",
       "skillPath": "skills/better-writing/SKILL.md",
       "computedHash": "17d5689e01131289d8d6754b9c763fd40f88e04567638d6bbd6881ed1121f85f"
+    },
+    "frontend-design": {
+      "source": "anthropics/skills",
+      "sourceType": "github",
+      "skillPath": "skills/frontend-design/SKILL.md",
+      "computedHash": "89496d5dd00f4810205f351759594fc2742bf8eea85a2f2b2d1de59f4bd91576"
     }
   }
 }

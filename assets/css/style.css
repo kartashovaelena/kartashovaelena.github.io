@@ -592,7 +592,7 @@ body.menu-open .mobile-menu {
   height: 100dvh;
   min-height: 560px;
   overflow: hidden;
-  background: #111;
+  background: var(--black);
   color: var(--white);
   touch-action: pan-y;
 }
@@ -727,8 +727,8 @@ body.menu-open .mobile-menu {
   align-self: end;
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 6px 12px 6px 6px;
+  gap: 8px;
+  padding: 4px 8px 4px 4px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.1);
   -webkit-backdrop-filter: blur(10px);
@@ -791,19 +791,19 @@ body.menu-open .mobile-menu {
 /* Видимая точка 8px, зона нажатия 16×24 */
 .player__step::before {
   content: "";
-  width: 8px;
-  height: 8px;
+  width: 6px;
+  height: 6px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.5);
   transition: width 0.45s var(--spring), background-color 0.3s var(--ease);
 }
 
 .player__step.is-active {
-  width: 34px;
+  width: 28px;
 }
 
 .player__step.is-active::before {
-  width: 34px;
+  width: 28px;
   background: rgba(255, 255, 255, 0.28);
 }
 
@@ -812,7 +812,7 @@ body.menu-open .mobile-menu {
   left: 0;
   top: 50%;
   width: 0;
-  height: 8px;
+  height: 6px;
   border-radius: 999px;
   background: var(--white);
   transform: translateY(-50%);
@@ -831,7 +831,7 @@ body.menu-open .mobile-menu {
   margin: 0;
   border-radius: 12px;
   overflow: hidden;
-  background: #111;
+  background: var(--black);
 }
 
 .hero__video-media {
