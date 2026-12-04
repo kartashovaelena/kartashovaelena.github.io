@@ -107,7 +107,7 @@ HASH=$(md5 -q assets/css/style.css | cut -c1-8)
 sed -i '' -E "s/style\.css\?v=[a-f0-9]+/style.css?v=$HASH/" index.html
 ```
 
-Сейчас: css `v=1c0d7b27`, hero-slider `v=56adc38d`, menu `v=90271ec1`, video `v=0d309f67` (пересчитать после правок). Видео и картинки не версионируются.
+Сейчас: css `v=1aae8bce`, hero-slider `v=56adc38d`, menu `v=90271ec1`, video `v=0d309f67` (пересчитать после правок). Видео и картинки не версионируются.
 
 ## Видео
 
@@ -127,7 +127,6 @@ ffmpeg -t 7 -i assets/video/ek-process.mp4 -an -vf "scale=720:-2" -c:v libx264 -
 
 - Все размеры/цвета — в `assets/css/style.css`; не хардкодить в разметке.
 - Внешние ссылки — `target="_blank"` + `rel="noopener noreferrer"`; почта — `mailto:`.
-- Минимальный кегль текста — 16px (кроме декоративных подписей в иконках).
 - `design/` не публикуется.
 - Проверять локально (`python3 -m http.server`) на 1920/1440/1280/1024/768/393/375/320 и в трёх состояниях шапки.
 
