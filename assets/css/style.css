@@ -57,8 +57,13 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-body.menu-open {
+body.menu-open,
+body.video-open {
   overflow: hidden;
+}
+
+html {
+  scrollbar-gutter: stable;
 }
 
 section[id],
@@ -224,7 +229,7 @@ button:focus-visible {
 
 .site-header.is-light::before {
   opacity: 1;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0) 100%);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 1.00) 0%, rgba(255, 255, 255, 0) 100%);
 }
 
 .brand {
@@ -253,7 +258,7 @@ button:focus-visible {
 }
 
 .brand__name {
-  font-size: 1.5rem;
+  font-size: 18px;
   font-weight: 400;
   line-height: 1.3;
   letter-spacing: 0.05em;
@@ -347,11 +352,12 @@ button:focus-visible {
   left: -16px;
   z-index: 10;
   min-width: 230px;
-  margin: 0;
+  margin-top: 8px;
   padding: 8px 0;
   list-style: none;
   background: var(--white);
   color: var(--black);
+  border-radius: 8px;
   box-shadow: 0 14px 40px rgba(0, 0, 0, 0.16);
   opacity: 0;
   visibility: hidden;
@@ -597,7 +603,6 @@ body.menu-open .mobile-menu {
   position: relative;
   height: 100vh;
   height: 100dvh;
-  min-height: 560px;
   overflow: hidden;
   background: var(--black);
   color: var(--white);
@@ -778,14 +783,14 @@ body.menu-open .mobile-menu {
 .player__steps {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 2px;
 }
 
 .player__step {
   position: relative;
   display: grid;
   place-items: center;
-  width: 16px;
+  width: 12px;
   height: 24px;
   padding: 0;
   border: 0;
@@ -799,19 +804,19 @@ body.menu-open .mobile-menu {
 /* Видимая точка 8px, зона нажатия 16×24 */
 .player__step::before {
   content: "";
-  width: 6px;
-  height: 6px;
+  width: 4px;
+  height: 4px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.5);
   transition: width 0.45s var(--spring), background-color 0.3s var(--ease);
 }
 
 .player__step.is-active {
-  width: 28px;
+  width: 24px;
 }
 
 .player__step.is-active::before {
-  width: 28px;
+  width: 24px;
   background: rgba(255, 255, 255, 0.28);
 }
 
@@ -820,7 +825,7 @@ body.menu-open .mobile-menu {
   left: 0;
   top: 50%;
   width: 0;
-  height: 6px;
+  height: 4px;
   border-radius: 999px;
   background: var(--white);
   transform: translateY(-50%);
@@ -838,6 +843,7 @@ body.menu-open .mobile-menu {
   height: 222px;
   margin: 0;
   border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
   overflow: hidden;
   background: var(--black);
 }
@@ -855,7 +861,7 @@ body.menu-open .mobile-menu {
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  padding: 0 0 14px;
+  padding: 0 0 16px;
   border: 0;
   background: none;
   color: var(--white);
@@ -865,7 +871,7 @@ body.menu-open .mobile-menu {
 .hero__video-pill {
   display: inline-flex;
   align-items: center;
-  height: 32px;
+  height: 28px;
   padding: 0 7px;
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 999px;
@@ -875,6 +881,7 @@ body.menu-open .mobile-menu {
   font-size: 1rem;
   line-height: 1;
   pointer-events: none;
+      font-family: "EB Garamond", "Times New Roman", serif;
 }
 
 .hero__video-time {
@@ -1122,8 +1129,7 @@ body.menu-open .mobile-menu {
 }
 
 .video-modal::backdrop {
-  background: rgba(0, 0, 0, 0.8);
-  backdrop-filter: blur(4px);
+  background: transparent;
 }
 
 .video-modal__player {
@@ -1132,7 +1138,7 @@ body.menu-open .mobile-menu {
   max-height: calc(100dvh - 112px);
   border-radius: 12px;
   background: #000;
-  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 24px 72px rgba(0, 0, 0, 0.5);
 }
 
 /* Крестик: 32px, вне видео справа сверху на десктопе, внутри — на мобилке */
@@ -1187,42 +1193,6 @@ body.menu-open .mobile-menu {
   pointer-events: none;
 }
 
-.video-modal[open] {
-  animation: video-fade-in 0.35s var(--ease) both;
-}
-
-.video-modal.is-closing {
-  animation: video-fade-out 0.2s var(--ease) both;
-}
-
-.video-modal[open] .video-modal__player {
-  animation: video-zoom-in 0.35s var(--ease) both;
-}
-
-.video-modal.is-closing .video-modal__player {
-  animation: video-zoom-out 0.2s var(--ease) both;
-}
-
-@keyframes video-fade-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-@keyframes video-fade-out {
-  from { opacity: 1; }
-  to { opacity: 0; }
-}
-
-@keyframes video-zoom-in {
-  from { opacity: 0; scale: 0.98; }
-  to { opacity: 1; scale: 1; }
-}
-
-@keyframes video-zoom-out {
-  from { opacity: 1; scale: 1; }
-  to { opacity: 0; scale: 0.99; }
-}
-
 /* ---------- Планшет ---------- */
 
 /* ---------- Узкий планшет и мобилка ---------- */
@@ -1264,10 +1234,6 @@ body.menu-open .mobile-menu {
   .brand__name {
     font-size: 1rem;
     letter-spacing: 0.05em;
-  }
-
-  .hero {
-    min-height: 600px;
   }
 
   .hero__arrow {
@@ -1362,10 +1328,4 @@ body.menu-open .mobile-menu {
     transition: none;
   }
 
-  .video-modal[open],
-  .video-modal.is-closing,
-  .video-modal[open] .video-modal__player,
-  .video-modal.is-closing .video-modal__player {
-    animation: none;
-  }
 }

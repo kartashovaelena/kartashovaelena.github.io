@@ -19,10 +19,15 @@
   var moreItem = navList ? navList.querySelector(".nav__item--more") : null;
   var moreList = moreItem ? moreItem.querySelector("[data-nav-more]") : null;
 
+  var lastNavKey = "";
+
   function layoutNav() {
     if (!navList || !moreItem || !navItems.length) return;
     var w = window.innerWidth;
     var light = header && header.classList.contains("is-light");
+    var navKey = w + "|" + light;
+    if (navKey === lastNavKey) return;
+    lastNavKey = navKey;
     var maxReal;
 
     if (w >= 1280) maxReal = navItems.length;

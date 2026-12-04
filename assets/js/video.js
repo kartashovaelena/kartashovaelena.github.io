@@ -1,7 +1,6 @@
 /* Видео-тизер и окно с полным роликом.
-   Поведение окна взято из личного сайта: ленивая загрузка полного файла,
-   закрытие по крестику / фону / Esc / концу ролика, fade + zoom при закрытии,
-   возврат фокуса на тизер и сброс времени. */
+   Открытие — FLIP: превью «перелетает» в центр и растёт до размеров видео.
+   Закрытие — обратно к месту превью. Фон без затемнения, только тень у видео. */
 
 (function () {
   "use strict";
@@ -16,6 +15,13 @@
   if (!figure || !preview || !openBtn || !dialog || !player) return;
 
   var loaded = false;
+  var closing = false;
+  var startRect = null;
+  var previewVisible = true;
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var EASE = "cubic-bezier(0.2, 0, 0, 1)";
+  var OPEN_MS = 420;
+  var CLOSE_MS = 380;
 
   function formatDuration(seconds) {
     if (!seconds || !isFinite(seconds)) return "";
@@ -32,8 +38,6 @@
 
   if (figure.dataset.duration) setDuration(parseFloat(figure.dataset.duration));
 
-  var previewVisible = true;
-
   function playPreview() {
     if (document.hidden || dialog.open || !previewVisible) return;
     var p = preview.play();
@@ -42,7 +46,7 @@
 
   playPreview();
 
-  /* Автоплей может быть заблокирован — пробуем снова после первого действия */
+  /* Автоплей может быть заблокирован — пробуем после первого действия */
   function retryPreview() {
     playPreview();
     ["pointerdown", "keydown", "touchstart"].forEach(function (type) {
@@ -53,7 +57,7 @@
     document.addEventListener(type, retryPreview, { passive: true });
   });
 
-  /* Не крутим превью за пределами экрана: экономит CPU и батарею */
+  /* Не крутим превью за пределами экрана */
   if ("IntersectionObserver" in window) {
     new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
@@ -68,31 +72,17 @@
     setDuration(player.duration);
   });
 
-  /* Закрытие: на планшете/десктопе анимация, на телефоне и при reduced-motion сразу */
-  function closeVideo() {
-    if (!dialog.open || dialog.classList.contains("is-closing")) return;
-    var animated = window.matchMedia("(min-width: 768px)").matches &&
-      !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!animated) {
-      dialog.close();
-      return;
-    }
-    dialog.classList.add("is-closing");
-    var finished = false;
-    var finish = function () {
-      if (finished) return;
-      finished = true;
-      window.clearTimeout(timer);
-      dialog.removeEventListener("animationend", onEnd);
-      dialog.classList.remove("is-closing");
-      dialog.close();
+  function flipTransform(from, to) {
+    return {
+      dx: to.left + to.width / 2 - (from.left + from.width / 2),
+      dy: to.top + to.height / 2 - (from.top + from.height / 2),
+      sx: to.width / from.width,
+      sy: to.height / from.height
     };
-    var onEnd = function (event) { if (event.target === dialog) finish(); };
-    dialog.addEventListener("animationend", onEnd);
-    var timer = window.setTimeout(finish, 500);
   }
 
-  openBtn.addEventListener("click", function () {
+  function openVideo() {
+    if (dialog.open) return;
     if (!loaded) {
       var src = player.getAttribute("data-src");
       if (src) {
@@ -101,15 +91,58 @@
       }
       loaded = true;
     }
+
+    startRect = figure.getBoundingClientRect();
     preview.pause();
+    previewVisible = false;
+    document.body.classList.add("video-open");
+    figure.style.visibility = "hidden";
+
     if (typeof dialog.showModal === "function") dialog.showModal();
     else dialog.setAttribute("open", "");
+
     player.currentTime = 0;
     player.muted = false;
     var p = player.play();
     if (p && p.catch) p.catch(function () {});
     if (closeBtn) closeBtn.focus({ preventScroll: true });
-  });
+
+    if (reduce.matches || !startRect) return;
+    var finalRect = player.getBoundingClientRect();
+    var t = flipTransform(finalRect, startRect); /* превью → финал */
+    player.animate(
+      [{ transform: "translate(" + t.dx + "px, " + t.dy + "px) scale(" + t.sx + ", " + t.sy + ")" }, { transform: "none" }],
+      { duration: OPEN_MS, easing: EASE }
+    );
+  }
+
+  function closeVideo() {
+    if (!dialog.open || closing) return;
+    closing = true;
+
+    function finish() {
+      closing = false;
+      if (typeof dialog.close === "function") dialog.close();
+      else dialog.removeAttribute("open");
+    }
+
+    if (reduce.matches || !startRect) {
+      finish();
+      return;
+    }
+
+    player.getAnimations().forEach(function (a) { a.cancel(); });
+    var rect = player.getBoundingClientRect();
+    var t = flipTransform(rect, startRect);
+    var anim = player.animate(
+      [{ transform: "none" }, { transform: "translate(" + t.dx + "px, " + t.dy + "px) scale(" + t.sx + ", " + t.sy + ")" }],
+      { duration: CLOSE_MS, easing: EASE }
+    );
+    anim.onfinish = finish;
+    anim.oncancel = finish;
+  }
+
+  openBtn.addEventListener("click", openVideo);
 
   if (closeBtn) closeBtn.addEventListener("click", closeVideo);
 
@@ -117,7 +150,6 @@
     if (event.target === dialog) closeVideo();
   });
 
-  /* Esc: перехватываем, чтобы закрыть с анимацией, а не нативно */
   document.addEventListener("keydown", function (event) {
     if (!dialog.open || event.key !== "Escape") return;
     event.preventDefault();
@@ -132,6 +164,9 @@
   dialog.addEventListener("close", function () {
     player.pause();
     player.currentTime = 0;
+    document.body.classList.remove("video-open");
+    figure.style.visibility = "";
+    previewVisible = true;
     playPreview();
     if (openBtn) openBtn.focus({ preventScroll: true });
   });
