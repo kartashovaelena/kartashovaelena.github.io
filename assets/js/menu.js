@@ -157,6 +157,16 @@ import { playUISound } from "./ui-sounds.js";
       event.preventDefault();
       var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+      if (reduce) return;
+
+      /* Доводим до самого верха: на мобилках плавный скролл иногда
+         останавливается на 20–40px из-за панелей браузера */
+      var snap = function () {
+        if (window.scrollY !== 0) window.scrollTo(0, 0);
+        window.removeEventListener("scrollend", snap);
+      };
+      if ("onscrollend" in window) window.addEventListener("scrollend", snap, { once: true });
+      window.setTimeout(snap, 900);
     });
   }
 
