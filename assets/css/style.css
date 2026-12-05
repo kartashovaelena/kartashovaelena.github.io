@@ -774,6 +774,62 @@ body.menu-open .menu-icon span:last-child {
   object-position: center;
 }
 
+/* Прогрессивный blur снизу hero (Figma 5:1496): 0 в середине полосы → 20px к низу.
+   Полоса 360px при hero 1024, т.е. 35.16% высоты; не fixed — живёт внутри hero. */
+.hero__blur {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  height: 35.16%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero__blur span {
+  position: absolute;
+  inset: 0;
+  -webkit-mask-image: var(--mask);
+  mask-image: var(--mask);
+}
+
+.hero__blur span:nth-child(1) {
+  --mask: linear-gradient(to top, #000 0%, transparent 50%);
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+}
+
+.hero__blur span:nth-child(2) {
+  --mask: linear-gradient(to top, #000 0%, transparent 42%);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+
+.hero__blur span:nth-child(3) {
+  --mask: linear-gradient(to top, #000 0%, transparent 34%);
+  -webkit-backdrop-filter: blur(7px);
+  backdrop-filter: blur(7px);
+}
+
+.hero__blur span:nth-child(4) {
+  --mask: linear-gradient(to top, #000 0%, transparent 26%);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+.hero__blur span:nth-child(5) {
+  --mask: linear-gradient(to top, #000 0%, transparent 18%);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .hero__blur {
+    display: none;
+  }
+}
+
 .hero__arrow {
   position: absolute;
   top: 50%;
