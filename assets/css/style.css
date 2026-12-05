@@ -671,6 +671,7 @@ body.menu-open .menu-icon span:last-child {
 .mobile-menu__item {
   display: flex;
   flex-direction: column;
+  align-items: center;
 }
 
 .mobile-menu__link {
@@ -689,7 +690,17 @@ body.menu-open .menu-icon span:last-child {
   cursor: pointer;
 }
 
+.mobile-menu__toggle {
+  position: relative;
+}
+
+/* Шеврон не участвует в ширине кнопки: сам текст «Работы» остаётся по центру */
 .mobile-menu__toggle .icon {
+  position: absolute;
+  left: 100%;
+  top: 50%;
+  margin-top: -12px;
+  margin-left: 4px;
   transition: transform 0.2s var(--ease);
 }
 
