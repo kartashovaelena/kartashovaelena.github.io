@@ -27,6 +27,7 @@ assets/fonts/              EB Garamond (normal/italic) и Onest, subset woff2
 assets/img/covers/         cover-1…4 — фоны слайдшоу (ffmpeg q3)
 assets/img/avatar-ek.jpg   аватарка 176px (шапка 32, футер 44)
 assets/img/video-poster.jpg постер видео-тизера
+assets/og/                  og-image-1200x630 и 1080x1080 для соцсетей
 assets/video/ek-process.webm          полное видео (23 c, 1080×1920, VP9+Opus, 7.5 МБ)
 assets/video/ek-process.mp4           fallback H.264 (5.4 МБ)
 assets/video/ek-process-preview.webm  превью: первые 7 c, 480p, без звука (563 КБ)
