@@ -150,7 +150,9 @@ design/                    макеты/скриншоты/харнессы — 
 
 ## Desktop Bridge
 
-Локальный MCP `figma-console-mcp` из `~/.config/opencode/opencode.json` работает через плагин Figma Desktop Bridge (WS 9223). Если в сессии инструменты `figma-console` не появились — проверить `~/.local/share/opencode/log/opencode.log` на `ENOTEMPTY` в `~/.npm/_npx/*` (лечится удалением кэш-папки) и перезапустить OpenCode.
+MCP `figma-console` установлен **глобально** (`npm i -g figma-console-mcp@2.5.1`), в `~/.config/opencode/opencode.json` указан абсолютный бинарь `/Users/sergejfedorov/.nvm/versions/node/v20.20.1/bin/figma-console-mcp`. `npx -y …@latest` больше не используется: именно он давал гонку кэша (`ENOTEMPTY`) и старт дольше таймаута MCP — сервер умирал, а плагин оставался жёлтым.
+
+Плагин импортирован из стабильного пути `~/.figma-console-mcp/plugin/manifest.json` (сервер обновляет файлы при каждом старте). Figma не запускает dev-плагины сама: его нужно держать открытым (Plugins → Development → Figma Desktop Bridge). Пока OpenCode работает, сервер уже слушает 9223–9232, поэтому открытый плагин подключается автоматически и показывает зелёный статус. Проверка: `lsof -nP -iTCP:9223 -sTCP:LISTEN` и `figma_get_status({ probe: true })` (должен быть `success: true`). Если плагин показывает 2.1.2, а сервер 2.5.1 — один раз переимпортировать манифест из стабильного пути. Обновление пакета: `npm i -g figma-console-mcp@версия`, при смене версии Node поправить путь в конфиге.
 
 ## Футер
 
