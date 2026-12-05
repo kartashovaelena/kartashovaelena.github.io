@@ -1,6 +1,7 @@
 /* Сайт-портфолио Елены Карташовой */
 
 :root {
+  --font-ui: "Golos Text", "Helvetica Neue", Arial, sans-serif;
   --white: #ffffff;
   --black: #000000;
   --text-soft: rgba(255, 255, 255, 0.9);
@@ -139,7 +140,7 @@ button:focus-visible {
   justify-content: center;
   gap: 8px;
   border-radius: 999px;
-  font-family: inherit;
+  font-family: var(--font-ui);
   font-weight: 400;
   font-size: 1.125rem;
   line-height: 1.3;
@@ -236,17 +237,6 @@ button:focus-visible {
   align-items: center;
   gap: 12px;
   justify-self: start;
-  transition: opacity 0.2s var(--ease);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .brand:hover {
-    opacity: 0.84;
-  }
-}
-
-.brand:focus-visible {
-  opacity: 0.84;
 }
 
 .brand__avatar {
@@ -257,12 +247,39 @@ button:focus-visible {
 }
 
 .brand__name {
+  position: relative;
   font-size: 18px;
   font-weight: 400;
   line-height: 1.3;
   letter-spacing: 0.05em;
   text-transform: uppercase;
   white-space: nowrap;
+}
+
+.brand__name::after,
+.site-footer__name::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.25s var(--ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .brand:hover .brand__name::after,
+  .site-footer__brand-link:hover .site-footer__name::after {
+    transform: scaleX(1);
+  }
+}
+
+.brand:focus-visible .brand__name::after,
+.site-footer__brand-link:focus-visible .site-footer__name::after {
+  transform: scaleX(1);
 }
 
 .nav__list {
@@ -478,8 +495,7 @@ button:focus-visible {
   color: var(--black);
   opacity: 0;
   visibility: hidden;
-  transform: translateY(-10px);
-  transition: opacity 0.25s var(--ease), transform 0.25s var(--ease), visibility 0.25s;
+  transition: opacity 0.25s var(--ease), visibility 0.25s;
   overflow-y: auto;
   overscroll-behavior: contain;
 }
@@ -487,7 +503,6 @@ button:focus-visible {
 body.menu-open .mobile-menu {
   opacity: 1;
   visibility: visible;
-  transform: none;
 }
 
 .mobile-menu__top {
@@ -634,6 +649,7 @@ body.menu-open .menu-icon span:last-child {
 }
 
 .social-tile {
+  font-family: var(--font-ui);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -657,7 +673,7 @@ body.menu-open .menu-icon span:last-child {
 .hero {
   position: relative;
   height: 100vh;
-  height: 100dvh;
+  height: 100svh;
   overflow: hidden;
   background: var(--black);
   color: var(--white);
@@ -774,11 +790,12 @@ body.menu-open .menu-icon span:last-child {
 }
 
 .hero__text {
+  font-family: var(--font-ui);
   max-width: 374px;
   margin: 12px 0 0;
   font-size: 1rem;
   font-weight: 400;
-  line-height: 1.3;
+  line-height: 1.25;
   color: var(--text-soft);
   text-wrap: pretty;
 }
@@ -990,6 +1007,7 @@ body.menu-open .menu-icon span:last-child {
 }
 
 .placeholder__text {
+  font-family: var(--font-ui);
   margin: 0;
   font-size: 1.25rem;
   line-height: 1.3;
@@ -1020,7 +1038,7 @@ body.menu-open .menu-icon span:last-child {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
+  gap: 4px;
 }
 
 .site-footer__brand-link {
@@ -1028,13 +1046,6 @@ body.menu-open .menu-icon span:last-child {
   flex-direction: column;
   align-items: center;
   gap: 12px;
-  transition: opacity 0.2s var(--ease);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .site-footer__brand-link:hover {
-    opacity: 0.84;
-  }
 }
 
 .site-footer__avatar {
@@ -1045,6 +1056,7 @@ body.menu-open .menu-icon span:last-child {
 }
 
 .site-footer__name {
+  position: relative;
   margin: 0;
   font-size: 1.25rem;
   font-weight: 500;
@@ -1053,6 +1065,7 @@ body.menu-open .menu-icon span:last-child {
 }
 
 .site-footer__note {
+  font-family: var(--font-ui);
   max-width: 272px;
   margin: 0;
   font-size: 1rem;
@@ -1061,10 +1074,11 @@ body.menu-open .menu-icon span:last-child {
 }
 
 .site-footer__links {
+  font-family: var(--font-ui);
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 24px;
+  gap: 16px;
   font-size: 1rem;
   line-height: 1.3;
 }
@@ -1076,7 +1090,13 @@ body.menu-open .menu-icon span:last-child {
   transition: color 0.15s var(--ease);
 }
 
-/* Ссылки навигации: подчёркивания в покое нет, на hover — как в меню */
+/* Ссылки навигации: dotted в покое, solid на hover — как в меню */
+.site-footer__links a {
+  text-decoration: underline dotted;
+  text-decoration-color: currentColor;
+  text-underline-offset: 3px;
+}
+
 .site-footer__links a:hover {
   text-decoration: underline;
   text-decoration-thickness: 1px;
@@ -1108,6 +1128,7 @@ body.menu-open .menu-icon span:last-child {
 }
 
 .site-footer__legal {
+  font-family: var(--font-ui);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1165,6 +1186,7 @@ body.menu-open .menu-icon span:last-child {
 }
 
 .error-page__text {
+  font-family: var(--font-ui);
   margin: 0;
   font-size: 1rem;
   line-height: 1.5;
@@ -1197,21 +1219,19 @@ body.menu-open .menu-icon span:last-child {
   background: transparent;
 }
 
-.video-modal__body {
+.video-modal__card {
   display: flex;
   flex-direction: column;
   border-radius: 12px;
-  overflow: hidden;
-  background: #000;
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.45), 0 8px 24px rgba(0, 0, 0, 0.25);
 }
 
 .video-modal__player {
   display: block;
   width: 100%;
-  max-height: calc(100dvh - 128px);
-  border-radius: 0;
+  max-height: calc(100dvh - 140px);
+  border-radius: 12px 12px 0 0;
   background: #000;
-  box-shadow: 0 24px 72px rgba(0, 0, 0, 0.5);
 }
 
 /* Крестик: 32px, вне видео справа сверху на десктопе, внутри — на мобилке */
@@ -1249,9 +1269,10 @@ body.menu-open .menu-icon span:last-child {
 .video-modal__hint {
   margin: 0;
   padding: 8px 12px;
+  border-radius: 0 0 12px 12px;
   background: rgba(0, 0, 0, 0.35);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   color: var(--white);
   font-size: 1rem;
   line-height: 1.3;
@@ -1328,7 +1349,7 @@ body.menu-open .menu-icon span:last-child {
   }
 
   .hero__title {
-    font-size: 32px;
+    font-size: 28px;
   }
 
   .hero__text {

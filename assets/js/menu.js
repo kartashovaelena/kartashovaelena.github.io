@@ -100,6 +100,7 @@
     body.classList.remove("menu-open");
     menu.setAttribute("aria-hidden", "true");
     burger.setAttribute("aria-expanded", "false");
+    setBackgroundInert(false);
     if (returnFocus !== false) burger.focus({ preventScroll: true });
   }
 
@@ -119,6 +120,7 @@
       body.classList.remove("menu-open");
       menu.setAttribute("aria-hidden", "true");
       burger.setAttribute("aria-expanded", "false");
+      setBackgroundInert(false);
     });
 
     if (accordion) {
@@ -129,7 +131,7 @@
     }
 
     window.addEventListener("resize", function () {
-      if (window.innerWidth > 900 && body.classList.contains("menu-open")) {
+      if (window.innerWidth > 767 && body.classList.contains("menu-open")) {
         closeMenu(false);
       }
     });

@@ -112,14 +112,20 @@
       hint.style.opacity = "";
     }
 
-    if (hint && !reduce.matches) {
+    if (reduce.matches || !startRect) return;
+
+    if (hint) {
+      var hintRect = hint.getBoundingClientRect();
+      var hintDx = startRect.left + startRect.width / 2 - (hintRect.left + hintRect.width / 2);
+      var hintDy = startRect.top + startRect.height / 2 - (hintRect.top + hintRect.height / 2);
       hint.animate(
-        [{ opacity: 0, transform: "translateY(4px)" }, { opacity: 1, transform: "none" }],
-        { duration: 200, delay: OPEN_MS * 0.5, easing: "ease-out", fill: "both" }
+        [
+          { transform: "translate(" + hintDx + "px, " + hintDy + "px)", opacity: 0 },
+          { transform: "none", opacity: 1 }
+        ],
+        { duration: OPEN_MS, easing: EASE, fill: "both" }
       );
     }
-
-    if (reduce.matches || !startRect) return;
     var finalRect = player.getBoundingClientRect();
     var t = flipTransform(finalRect, startRect); /* превью → финал */
     player.animate(
@@ -186,6 +192,11 @@
     player.pause();
     player.currentTime = 0;
     figure.style.visibility = "";
+    if (hint) {
+      hint.getAnimations().forEach(function (a) { a.cancel(); });
+      hint.style.opacity = "";
+      hint.style.transform = "";
+    }
     previewVisible = true;
     playPreview();
     if (openBtn) openBtn.focus({ preventScroll: true });
