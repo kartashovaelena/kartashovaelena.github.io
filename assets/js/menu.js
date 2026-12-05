@@ -148,6 +148,95 @@ import { playUISound } from "./ui-sounds.js";
     });
   }
 
+  /* ---------- Якорная навигация без #id в адресе ---------- */
+
+  /* Прокручиваем сами и сразу убираем хеш: якорь нужен только для перехода.
+     Отступ берём из CSS scroll-padding-top, чтобы поведение совпадало
+     с нативной прокруткой и высотой шапки на всех брейкпоинтах. */
+  function cleanHash() {
+    try {
+      if (history.replaceState && location.hash) {
+        history.replaceState(null, "", location.pathname + location.search);
+      }
+    } catch (e) {}
+  }
+
+  function scrollToSection(id, instant) {
+    var target = document.getElementById(id);
+    if (!target) return;
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var pad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+    var top = id === "top" ? 0 : Math.max(0, target.getBoundingClientRect().top + window.scrollY - pad);
+    window.scrollTo({ top: top, behavior: instant ? "instant" : reduce ? "auto" : "smooth" });
+    cleanHash();
+  }
+
+  document.addEventListener("click", function (event) {
+    var link = event.target.closest && event.target.closest('a[href^="#"]');
+    if (!link || event.defaultPrevented) return;
+    if (link.closest(".fancybox__container")) return;
+
+    var id = decodeURIComponent((link.getAttribute("href") || "").slice(1));
+    if (!id) {
+      event.preventDefault();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      cleanHash();
+      return;
+    }
+
+    var target = document.getElementById(id);
+    if (!target) return;
+    event.preventDefault();
+    scrollToSection(id);
+
+    /* Как при обычном переходе по якорю: фокус уходит на цель,
+       но страница при этом не дёргается. */
+    target.setAttribute("tabindex", "-1");
+    target.focus({ preventScroll: true });
+    target.addEventListener("blur", function () {
+      target.removeAttribute("tabindex");
+    }, { once: true });
+  });
+
+  /* Открыли ссылку сразу с #id — прокручиваем и чистим адрес. */
+  var initialHash = decodeURIComponent(location.hash.slice(1));
+
+  function restoreInitialAnchor() {
+    if (!initialHash) return;
+    if (document.getElementById(initialHash)) scrollToSection(initialHash, true);
+    cleanHash();
+  }
+
+  /* На старте прыгаем сразу: нативная плавная прокрутка к #id успевает
+     конфликтовать с очисткой адреса и может остановиться не на месте */
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", restoreInitialAnchor, { once: true });
+  } else {
+    restoreInitialAnchor();
+  }
+  window.addEventListener("load", restoreInitialAnchor);
+
+  /* Пока вьюпорт «устаканивается» после загрузки (панели браузера,
+     размер окна), высоты 100svh-секций могут измениться — доводим позицию */
+  if (initialHash) {
+    var settleUntil = Date.now() + 1500;
+    var realign = function () {
+      if (Date.now() > settleUntil) {
+        window.removeEventListener("resize", realign);
+        return;
+      }
+      if (document.getElementById(initialHash)) scrollToSection(initialHash, true);
+    };
+    window.addEventListener("resize", realign);
+  }
+
+  /* Адрес поменяли вручную (ввели #id) — прокручиваем и снова чистим. */
+  window.addEventListener("hashchange", function () {
+    var id = decodeURIComponent(location.hash.slice(1));
+    if (id && document.getElementById(id)) scrollToSection(id);
+    cleanHash();
+  });
+
   /* ---------- «Вернуться наверх» ---------- */
 
   var topLink = document.querySelector(".site-footer__top");
@@ -157,6 +246,7 @@ import { playUISound } from "./ui-sounds.js";
       event.preventDefault();
       var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+      cleanHash();
       if (reduce) return;
 
       /* Доводим до самого верха: на мобилках плавный скролл иногда
