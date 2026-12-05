@@ -142,7 +142,7 @@ button:focus-visible {
   border-radius: 999px;
   font-family: var(--font-ui);
   font-weight: 400;
-  font-size: 1.125rem;
+  font-size: 14px;
   line-height: 1.3;
   white-space: nowrap;
   transition: background-color 0.2s var(--ease), color 0.2s var(--ease), transform 0.2s var(--ease);
@@ -256,8 +256,7 @@ button:focus-visible {
   white-space: nowrap;
 }
 
-.brand__name::after,
-.site-footer__name::after {
+.brand__name::after {
   content: "";
   position: absolute;
   left: 0;
@@ -271,14 +270,12 @@ button:focus-visible {
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .brand:hover .brand__name::after,
-  .site-footer__brand-link:hover .site-footer__name::after {
+  .brand:hover .brand__name::after {
     transform: scaleX(1);
   }
 }
 
-.brand:focus-visible .brand__name::after,
-.site-footer__brand-link:focus-visible .site-footer__name::after {
+.brand:focus-visible .brand__name::after {
   transform: scaleX(1);
 }
 
@@ -533,7 +530,7 @@ body.menu-open .mobile-menu {
   position: absolute;
   left: 0;
   width: 20px;
-  height: 1.5px;
+  height: 1.2px;
   border-radius: 2px;
   background: currentColor;
   transition: top 0.25s var(--ease), transform 0.25s var(--ease);
@@ -589,7 +586,7 @@ body.menu-open .menu-icon span:last-child {
 .mobile-menu__link {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 4px;
   padding: 4px 0;
   border: 0;
   background: none;
@@ -658,7 +655,7 @@ body.menu-open .menu-icon span:last-child {
   height: 72px;
   border: 1px solid var(--line);
   border-radius: 16px;
-  font-size: 1.125rem;
+  font-size: 13px;
   line-height: 1.2;
   transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease);
 }
@@ -666,6 +663,10 @@ body.menu-open .menu-icon span:last-child {
 .social-tile img {
   width: 24px;
   height: 24px;
+}
+
+.social-tile__icon--muted {
+  filter: invert(45%);
 }
 
 /* ---------- Hero ---------- */
@@ -791,9 +792,9 @@ body.menu-open .menu-icon span:last-child {
 
 .hero__text {
   font-family: var(--font-ui);
-  max-width: 374px;
-  margin: 12px 0 0;
-  font-size: 1rem;
+  max-width: 300px;
+  margin: 10px 0 0;
+  font-size: 13px;
   font-weight: 400;
   line-height: 1.25;
   color: var(--text-soft);
@@ -954,22 +955,21 @@ body.menu-open .menu-icon span:last-child {
   display: inline-flex;
   align-items: center;
   height: 28px;
-  padding: 0 7px;
+  padding: 0 6px;
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.2);
   -webkit-backdrop-filter: blur(4px);
   backdrop-filter: blur(4px);
-  font-size: 1rem;
+  font-size: 13px;
   line-height: 1;
   pointer-events: none;
-      font-family: "EB Garamond", "Times New Roman", serif;
 }
 
 .hero__video-time {
   display: inline-block;
   max-width: 40px;
-  margin-left: 6px;
+  margin-left: 2px;
   overflow: hidden;
   white-space: nowrap;
   transition: max-width 0.25s var(--ease), opacity 0.15s var(--ease), margin-left 0.25s var(--ease);
@@ -1009,7 +1009,7 @@ body.menu-open .menu-icon span:last-child {
 .placeholder__text {
   font-family: var(--font-ui);
   margin: 0;
-  font-size: 1.25rem;
+  font-size: 16px;
   line-height: 1.3;
   color: rgba(0, 0, 0, 0.55);
   text-wrap: pretty;
@@ -1056,11 +1056,10 @@ body.menu-open .menu-icon span:last-child {
 }
 
 .site-footer__name {
-  position: relative;
   margin: 0;
-  font-size: 1.25rem;
-  font-weight: 500;
-  letter-spacing: 0.01em;
+  font-size: 18px;
+  font-weight: 400;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
 }
 
@@ -1068,7 +1067,7 @@ body.menu-open .menu-icon span:last-child {
   font-family: var(--font-ui);
   max-width: 272px;
   margin: 0;
-  font-size: 1rem;
+  font-size: 13px;
   line-height: 1.3;
   text-wrap: pretty;
 }
@@ -1079,7 +1078,7 @@ body.menu-open .menu-icon span:last-child {
   flex-wrap: wrap;
   justify-content: center;
   gap: 16px;
-  font-size: 1rem;
+  font-size: 13px;
   line-height: 1.3;
 }
 
@@ -1111,8 +1110,7 @@ body.menu-open .menu-icon span:last-child {
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .site-footer__author a:hover,
-  .site-footer__top:hover {
+  .site-footer__author a:hover {
     color: #97a55f;
   }
 }
@@ -1122,8 +1120,7 @@ body.menu-open .menu-icon span:last-child {
   text-underline-offset: 3px;
 }
 
-.site-footer__author a:focus-visible,
-.site-footer__top:focus-visible {
+.site-footer__author a:focus-visible {
   color: #97a55f;
 }
 
@@ -1134,7 +1131,7 @@ body.menu-open .menu-icon span:last-child {
   align-items: center;
   gap: 2px;
   padding-top: 0;
-  font-size: 1rem;
+  font-size: 13px;
   line-height: 1.3;
 }
 
@@ -1143,11 +1140,28 @@ body.menu-open .menu-icon span:last-child {
 }
 
 .site-footer__top {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding-bottom: 2px;
-  border-bottom: 1px dotted currentColor;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 28px;
+  margin: 16px auto 0;
+  padding: 0;
+  border: 1px solid rgba(0, 0, 0, 0.16);
+  border-radius: 999px;
+  color: var(--black);
+  text-decoration: none;
+  transition: background-color 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .site-footer__top:hover {
+    background: rgba(0, 0, 0, 0.05);
+    border-color: rgba(0, 0, 0, 0.32);
+  }
+}
+
+.site-footer__top:focus-visible {
+  border-color: var(--black);
 }
 
 /* ---------- 404 ---------- */
@@ -1267,6 +1281,7 @@ body.menu-open .menu-icon span:last-child {
 
 /* Подпись под видео */
 .video-modal__hint {
+  font-family: var(--font-ui);
   margin: 0;
   padding: 8px 12px;
   border-radius: 0 0 12px 12px;
@@ -1274,7 +1289,7 @@ body.menu-open .menu-icon span:last-child {
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   color: var(--white);
-  font-size: 1rem;
+  font-size: 13px;
   line-height: 1.3;
   text-align: center;
   pointer-events: none;
@@ -1318,7 +1333,8 @@ body.menu-open .menu-icon span:last-child {
     height: 28px;
   }
 
-  .brand__name {
+  .brand__name,
+  .site-footer__name {
     font-size: 1rem;
     letter-spacing: 0.05em;
   }
@@ -1328,7 +1344,7 @@ body.menu-open .menu-icon span:last-child {
   }
 
   .hero__bottom {
-    grid-template-columns: minmax(0, 1fr) 84px;
+    grid-template-columns: minmax(0, 1fr) 80px;
     grid-template-areas:
       "player player"
       "content video"
@@ -1362,8 +1378,9 @@ body.menu-open .menu-icon span:last-child {
   }
 
   .hero__video {
-    width: 84px;
-    height: 84px;
+    width: 80px;
+    height: auto;
+    aspect-ratio: 9 / 16;
     justify-self: end;
     align-self: end;
   }
@@ -1373,7 +1390,7 @@ body.menu-open .menu-icon span:last-child {
   }
 
   .hero__video-pill {
-    font-size: 0.875rem;
+    font-size: 12px;
   }
 
   .video-modal__close {
@@ -1384,7 +1401,7 @@ body.menu-open .menu-icon span:last-child {
   .hero__cta {
     justify-self: stretch;
     width: 100%;
-    margin-top: 12px;
+    margin-top: 10px;
   }
 }
 
