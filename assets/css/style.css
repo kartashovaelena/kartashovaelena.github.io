@@ -216,10 +216,16 @@ button:focus-visible {
   content: "";
   position: absolute;
   inset: 0;
-  z-index: -1;
+  z-index: 0;
   pointer-events: none;
   background: linear-gradient(180deg, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0) 100%);
   transition: opacity 0.25s var(--ease);
+}
+
+/* Контент шапки выше градиента: он теперь лежит над blur и не гасит его */
+.site-header > :not(.header-blur) {
+  position: relative;
+  z-index: 1;
 }
 
 /* Прогрессивный blur: blur 20px сверху → 0 на 54px (как в Figma).
@@ -282,7 +288,7 @@ button:focus-visible {
 
 .site-header.is-light::before {
   opacity: 1;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 1.00) 0%, rgba(255, 255, 255, 0) 100%);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.82) 0%, rgba(255, 255, 255, 0) 100%);
 }
 
 .brand {
