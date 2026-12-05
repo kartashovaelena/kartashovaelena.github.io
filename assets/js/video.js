@@ -12,7 +12,6 @@
   var player = document.getElementById("video-modal-player");
   var timeEl = document.querySelector("[data-video-time]");
   var closeBtn = dialog ? dialog.querySelector(".video-modal__close") : null;
-  var hint = dialog ? dialog.querySelector(".video-modal__hint") : null;
   if (!figure || !preview || !openBtn || !dialog || !player) return;
 
   var loaded = false;
@@ -73,13 +72,55 @@
     setDuration(player.duration);
   });
 
-  function flipTransform(from, to) {
-    return {
-      dx: to.left + to.width / 2 - (from.left + from.width / 2),
-      dy: to.top + to.height / 2 - (from.top + from.height / 2),
-      sx: to.width / from.width,
-      sy: to.height / from.height
-    };
+  var RADIUS = 12;
+  var FRAME_STEPS = 12;
+
+  /* FLIP-кадры: элемент в финальной раскладке двигаем и масштабируем к превью.
+     Радиус на каждом кадре компенсируем обратным масштабом, чтобы визуально
+     он оставался 12px, а не «съедался» трансформом. Нижние углы к концу
+     становятся прямыми — там начинается подпись. */
+  function flipFrames(from, to) {
+    var frames = [];
+    var fromCx = from.left + from.width / 2;
+    var fromCy = from.top + from.height / 2;
+    var toCx = to.left + to.width / 2;
+    var toCy = to.top + to.height / 2;
+    var sx0 = from.width / to.width;
+    var sy0 = from.height / to.height;
+
+    for (var i = 0; i <= FRAME_STEPS; i++) {
+      var t = i / FRAME_STEPS;
+      var dx = (fromCx - toCx) * (1 - t);
+      var dy = (fromCy - toCy) * (1 - t);
+      var sx = sx0 + (1 - sx0) * t;
+      var sy = sy0 + (1 - sy0) * t;
+      var topX = RADIUS / sx;
+      var topY = RADIUS / sy;
+      /* Нижние углы остаются скруглёнными почти до конца — там ещё нет подписи,
+         и только на последних 15% плавно становятся прямыми под неё. */
+      var bottomK = t <= 0.85 ? 1 : (1 - t) / 0.15;
+      var bottomX = (RADIUS * bottomK) / sx;
+      var bottomY = (RADIUS * bottomK) / sy;
+      frames.push({
+        transform: "translate(" + dx + "px, " + dy + "px) scale(" + sx + ", " + sy + ")",
+        borderRadius:
+          topX + "px " + topX + "px " + bottomX + "px " + bottomX + "px / " +
+          topY + "px " + topY + "px " + bottomY + "px " + bottomY + "px"
+      });
+    }
+    return frames;
+  }
+
+  function revealChrome() {
+    if (!dialog) return;
+    dialog.classList.add("is-revealed");
+  }
+
+  /* Крестик, подпись и тень при закрытии убираем сразу, без fade */
+  function hideChromeInstant() {
+    if (!dialog) return;
+    dialog.classList.add("is-instant");
+    dialog.classList.remove("is-revealed");
   }
 
   function openVideo() {
@@ -98,6 +139,9 @@
     previewVisible = false;
     figure.style.visibility = "hidden";
 
+    dialog.classList.remove("is-instant");
+    dialog.classList.remove("is-revealed");
+
     if (typeof dialog.showModal === "function") dialog.showModal();
     else dialog.setAttribute("open", "");
 
@@ -107,31 +151,17 @@
     if (p && p.catch) p.catch(function () {});
     if (closeBtn) closeBtn.focus({ preventScroll: true });
 
-    if (hint) {
-      hint.getAnimations().forEach(function (a) { a.cancel(); });
-      hint.style.opacity = "";
+    if (reduce.matches || !startRect) {
+      revealChrome();
+      return;
     }
 
-    if (reduce.matches || !startRect) return;
-
-    if (hint) {
-      var hintRect = hint.getBoundingClientRect();
-      var hintDx = startRect.left + startRect.width / 2 - (hintRect.left + hintRect.width / 2);
-      var hintDy = startRect.top + startRect.height / 2 - (hintRect.top + hintRect.height / 2);
-      hint.animate(
-        [
-          { transform: "translate(" + hintDx + "px, " + hintDy + "px)", opacity: 0 },
-          { transform: "none", opacity: 1 }
-        ],
-        { duration: OPEN_MS, easing: EASE, fill: "both" }
-      );
-    }
     var finalRect = player.getBoundingClientRect();
-    var t = flipTransform(finalRect, startRect); /* превью → финал */
-    player.animate(
-      [{ transform: "translate(" + t.dx + "px, " + t.dy + "px) scale(" + t.sx + ", " + t.sy + ")" }, { transform: "none" }],
+    var anim = player.animate(
+      flipFrames(startRect, finalRect),
       { duration: OPEN_MS, easing: EASE }
     );
+    anim.onfinish = revealChrome;
   }
 
   function closeVideo() {
@@ -144,14 +174,8 @@
       else dialog.removeAttribute("open");
     }
 
-    if (hint) {
-      hint.getAnimations().forEach(function (a) { a.cancel(); });
-      hint.style.opacity = "";
-    }
-
-    if (hint && !reduce.matches) {
-      hint.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 120, fill: "both" });
-    }
+    /* В обратную сторону крестик, подпись и тень исчезают мгновенно */
+    hideChromeInstant();
 
     if (reduce.matches || !startRect) {
       finish();
@@ -160,9 +184,9 @@
 
     player.getAnimations().forEach(function (a) { a.cancel(); });
     var rect = player.getBoundingClientRect();
-    var t = flipTransform(rect, startRect);
+    var frames = flipFrames(startRect, rect).reverse();
     var anim = player.animate(
-      [{ transform: "none" }, { transform: "translate(" + t.dx + "px, " + t.dy + "px) scale(" + t.sx + ", " + t.sy + ")" }],
+      frames,
       { duration: CLOSE_MS, easing: EASE }
     );
     anim.onfinish = finish;
@@ -192,11 +216,8 @@
     player.pause();
     player.currentTime = 0;
     figure.style.visibility = "";
-    if (hint) {
-      hint.getAnimations().forEach(function (a) { a.cancel(); });
-      hint.style.opacity = "";
-      hint.style.transform = "";
-    }
+    dialog.classList.remove("is-revealed");
+    dialog.classList.remove("is-instant");
     previewVisible = true;
     playPreview();
     if (openBtn) openBtn.focus({ preventScroll: true });
