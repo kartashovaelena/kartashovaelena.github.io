@@ -273,6 +273,9 @@ import { playUISound } from "./ui-sounds.js";
 
   player.addEventListener("ended", closeVideo);
 
+  /* После закрытия просмотрщика фото возвращаем превью, если оно на экране */
+  document.addEventListener("gallery-viewer-close", playPreview);
+
   document.addEventListener("visibilitychange", function () {
     if (document.hidden) {
       preview.pause();

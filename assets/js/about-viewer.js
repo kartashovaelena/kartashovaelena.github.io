@@ -26,6 +26,10 @@ function initAboutViewer() {
       init(instance) {
         playUISound("tap");
         instance.returnScrollY = window.scrollY;
+        /* Останавливаем фоновые превью, пока открыт просмотрщик */
+        document.querySelectorAll("video").forEach((video) => {
+          if (!video.closest(".fancybox__container")) video.pause();
+        });
       },
       close() {
         playUISound("press");
@@ -37,6 +41,7 @@ function initAboutViewer() {
           window.scrollTo({ top: instance.returnScrollY || 0, behavior: "instant" });
           const trigger = instance.options.triggerEl;
           if (trigger) trigger.focus({ preventScroll: true });
+          document.dispatchEvent(new Event("gallery-viewer-close"));
         });
       }
     }

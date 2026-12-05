@@ -1221,9 +1221,9 @@ body.menu-open .menu-icon span:last-child {
 
 .about__label {
   margin: 0 0 24px;
-  font-size: 16px;
+  font-size: 18px;
   line-height: 1.3;
-  letter-spacing: 0.01125em;
+  letter-spacing: 0.01em;
   text-align: center;
 }
 
@@ -1246,6 +1246,30 @@ body.menu-open .menu-icon span:last-child {
   height: auto;
   aspect-ratio: 16 / 9;
   object-fit: cover;
+  transition: transform 0.35s var(--ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .about__photo:hover img {
+    transform: scale(1.06);
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .about__photo:active img {
+    transform: scale(1.06);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about__photo img {
+    transition: none;
+  }
+
+  .about__photo:hover img,
+  .about__photo:active img {
+    transform: none;
+  }
 }
 
 .about__title {
@@ -1276,6 +1300,10 @@ body.menu-open .menu-icon span:last-child {
 
   .about__inner {
     width: 100%;
+  }
+
+  .about__label {
+    font-size: 16px;
   }
 }
 
