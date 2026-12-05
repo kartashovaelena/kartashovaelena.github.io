@@ -943,6 +943,10 @@ body.menu-open .menu-icon span:last-child {
   letter-spacing: -0.01em;
 }
 
+.hero__title em {
+  font-style: italic;
+}
+
 .hero__text {
   font-family: var(--font-ui);
   max-width: 300px;
