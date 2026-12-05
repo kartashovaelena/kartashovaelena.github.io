@@ -149,9 +149,9 @@ import { playUISound } from "./ui-sounds.js";
       loaded = true;
     }
 
-    /* Кадр, который сейчас на превью: с него же начинаем полный ролик,
-       чтобы во время раскрытия не было подмены/подергивания */
-    var startTime = preview.currentTime || 0;
+    /* Открытие всегда с начала: и превью, и полный ролик — на нулевом кадре,
+       поэтому во время раскрытия нет подмены/подергивания */
+    try { preview.currentTime = 0; } catch (e) {}
     startRect = figure.getBoundingClientRect();
     preview.pause();
     previewVisible = false;
@@ -164,7 +164,7 @@ import { playUISound } from "./ui-sounds.js";
     if (typeof dialog.showModal === "function") dialog.showModal();
     else dialog.setAttribute("open", "");
 
-    player.currentTime = startTime;
+    player.currentTime = 0;
     player.muted = false;
     var p = player.play();
     if (p && p.catch) p.catch(function () {});
@@ -194,12 +194,14 @@ import { playUISound } from "./ui-sounds.js";
       else dialog.removeAttribute("open");
     }
 
-    /* Сразу возвращаем на экран кадр превью (не чёрный первый кадр),
-       пока окно уменьшается, — на нём же и закончим */
-    var backTime = preview.currentTime || 0;
+    /* Закрытие тоже с начала: и ролик, и превью возвращаем на нулевой кадр,
+       чтобы окно уменьшалось на том же кадре, что и превью после закрытия */
     player.pause();
     try {
-      player.currentTime = backTime;
+      player.currentTime = 0;
+    } catch (e) {}
+    try {
+      preview.currentTime = 0;
     } catch (e) {}
 
     /* В обратную сторону крестик, подпись и тень исчезают мгновенно */
