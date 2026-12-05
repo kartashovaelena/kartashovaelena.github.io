@@ -82,6 +82,11 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* Выделение текста — фирменный оливковый; цвет текста не меняем */
+::selection {
+  background: #aabe69;
+}
+
 body.menu-open {
   overflow: hidden;
 }

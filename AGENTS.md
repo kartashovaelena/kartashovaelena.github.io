@@ -128,7 +128,7 @@ design/                    макеты/скриншоты/харнессы — 
 
 - Все hover-эффекты обёрнуты в `@media (hover: hover) and (pointer: fine)`; на тач-устройствах вместо них работают `:active`/`:focus-visible`, поэтому «залипающих» состояний нет.
 - Ссылки футера и автор: `underline dotted` цветом `currentColor`, offset 3px; hover/focus — цвет `#97A55F`, линия остаётся пунктирной. «Наверх» — круглая кнопка-иконка без подчёркивания.
-- `-webkit-tap-highlight-color: transparent` на body.
+- `-webkit-tap-highlight-color: transparent` на body; `::selection` — фон `#AABE69`, цвет текста не меняется.
 
 ## Типографика и иконки
 
@@ -173,7 +173,7 @@ HASH=$(md5 -q assets/css/style.css | cut -c1-8)
 sed -i '' -E "s/style\.css\?v=[a-f0-9]+/style.css?v=$HASH/" index.html
 ```
 
-Сейчас: css `v=d92f9d26`, hero-slider `v=9bc68fc3`, menu `v=2bafae3f`, video `v=e518cd25`, page-enter `v=a00878e3` (пересчитать после правок). Видео, шрифты и картинки не версионируются.
+Сейчас: css `v=265fa74a`, hero-slider `v=9bc68fc3`, menu `v=2bafae3f`, video `v=e518cd25`, page-enter `v=a00878e3` (пересчитать после правок). Видео, шрифты и картинки не версионируются.
 
 ## Видео
 
