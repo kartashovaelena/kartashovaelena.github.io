@@ -174,7 +174,7 @@ import { playUISound } from "./ui-sounds.js";
 
   document.addEventListener("click", function (event) {
     var link = event.target.closest(
-      ".btn--olive, .site-footer__links a, .site-footer__author a, .social-tile, .nav__list a, .nav__dropdown a"
+      ".btn--olive, .brand, .site-footer__brand-link, .site-footer__links a, .site-footer__author a, .social-tile, .nav__list a, .nav__dropdown a"
     );
     if (!link) return;
     playUISound(link.classList.contains("btn--olive") ? "tap" : "click");

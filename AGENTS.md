@@ -122,7 +122,7 @@ design/                    макеты/скриншоты/харнессы — 
 
 ## Звуки интерфейса
 
-`assets/js/ui-sounds.js` — неизменённый модуль скилла `sound` (Web Audio, без файлов и настроек, сам уважает `prefers-reduced-motion`). `menu.js`, `hero-slider.js` и `video.js` подключены как `type="module"` и вызывают `playUISound`: `toggle` — бургер, аккордеон, play/pause; `press` — крестики, стрелки, Esc, закрытие видео; `select` — шаги слайдера и ссылки моб. меню; `tap` — CTA «Связаться»; `click` — навигация, футер, соц-плитки, «наверх». Свайп hero мышью/пальцем и автопрокрутка слайдов без звука.
+`assets/js/ui-sounds.js` — неизменённый модуль скилла `sound` (Web Audio, без файлов и настроек, сам уважает `prefers-reduced-motion`). `menu.js`, `hero-slider.js` и `video.js` подключены как `type="module"` и вызывают `playUISound`: `toggle` — бургер, аккордеон, play/pause; `press` — крестики, стрелки, Esc, закрытие видео; `select` — шаги слайдера и ссылки моб. меню; `tap` — CTA «Связаться»; `click` — навигация, лого в шапке и футере, ссылки футера, соц-плитки, «наверх». Свайп hero мышью/пальцем и автопрокрутка слайдов без звука.
 
 ## Ссылки и hover
 
@@ -173,7 +173,7 @@ HASH=$(md5 -q assets/css/style.css | cut -c1-8)
 sed -i '' -E "s/style\.css\?v=[a-f0-9]+/style.css?v=$HASH/" index.html
 ```
 
-Сейчас: css `v=265fa74a`, hero-slider `v=9bc68fc3`, menu `v=2bafae3f`, video `v=e518cd25`, page-enter `v=a00878e3` (пересчитать после правок). Видео, шрифты и картинки не версионируются.
+Сейчас: css `v=265fa74a`, hero-slider `v=9bc68fc3`, menu `v=b7bad896`, video `v=e518cd25`, page-enter `v=a00878e3` (пересчитать после правок). Видео, шрифты и картинки не версионируются.
 
 ## Видео
 
