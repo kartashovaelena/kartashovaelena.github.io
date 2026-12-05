@@ -35,7 +35,8 @@
   <link rel="preload" href="assets/fonts/eb-garamond.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
 
-  <link rel="stylesheet" href="assets/css/style.css?v=265fa74a">
+  <link rel="stylesheet" href="assets/vendor/fancybox.css">
+  <link rel="stylesheet" href="assets/css/style.css?v=335f7c29">
   <script src="assets/js/page-enter.js?v=a00878e3"></script>
 </head>
 <body>
@@ -230,9 +231,27 @@
     </div>
   </section>
 
+    <section class="about" id="about" aria-labelledby="about-title">
+      <div class="about__inner">
+        <p class="about__label">О художнике</p>
+
+        <a class="about__photo" href="assets/img/about.jpg" data-fancybox="about-photo" aria-label="Открыть фотографию Елены Карташовой">
+          <img src="assets/img/about.jpg" alt="Елена Карташова с картиной" width="440" height="248" loading="lazy" decoding="async">
+        </a>
+
+        <h2 class="about__title" id="about-title">Елена<br>Карташова</h2>
+
+        <div class="about__text">
+          <p>Художник сочетает классическую школу с актуальным взглядом на мир. Это способ говорить о важном через узнаваемые формы. На данный момент развивается в теме образов России и в современной реалистической традиции<br>Регалии:<br>Среднее и высшее профессиональное образование живописца.<br>Участник выставок Союза Художников</p>
+        </div>
+      </div>
+    </section>
+
     <section class="placeholder" id="available">
       <p class="placeholder__text">Блок «Картины в наличии» в разработке</p>
     </section>
+
+
 
     <section class="placeholder" id="custom">
       <p class="placeholder__text">Блок «Картина на заказ» в разработке</p>
@@ -242,9 +261,7 @@
       <p class="placeholder__text">Блок «Портреты» в разработке</p>
     </section>
 
-    <section class="placeholder" id="about">
-      <p class="placeholder__text">Блок «О художнике» в разработке</p>
-    </section>
+
   </main>
 
   <footer class="site-footer" id="contacts">
@@ -285,6 +302,8 @@
     </div>
   </dialog>
 
+  <script src="assets/vendor/fancybox.umd.js" defer></script>
+  <script type="module" src="assets/js/about-viewer.js?v=c83a5078"></script>
   <script type="module" src="assets/js/menu.js?v=b7bad896"></script>
   <script type="module" src="assets/js/hero-slider.js?v=9bc68fc3"></script>
   <script type="module" src="assets/js/video.js?v=e518cd25"></script>
