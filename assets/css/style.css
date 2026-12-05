@@ -824,6 +824,19 @@ body.menu-open .menu-icon span:last-child {
   backdrop-filter: blur(20px);
 }
 
+@media (max-width: 767px) {
+  /* На мобилке контента по высоте больше — полоса blur выше и шире по маскам */
+  .hero__blur {
+    height: 55%;
+  }
+
+  .hero__blur span:nth-child(1) { --mask: linear-gradient(to top, #000 0%, transparent 80%); }
+  .hero__blur span:nth-child(2) { --mask: linear-gradient(to top, #000 0%, transparent 68%); }
+  .hero__blur span:nth-child(3) { --mask: linear-gradient(to top, #000 0%, transparent 56%); }
+  .hero__blur span:nth-child(4) { --mask: linear-gradient(to top, #000 0%, transparent 44%); }
+  .hero__blur span:nth-child(5) { --mask: linear-gradient(to top, #000 0%, transparent 32%); }
+}
+
 @media (prefers-reduced-transparency: reduce) {
   .hero__blur {
     display: none;
