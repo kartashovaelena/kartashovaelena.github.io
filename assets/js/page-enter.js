@@ -10,6 +10,7 @@
 
   /* Только то, что видно на первом экране: шапка и hero */
   const targets = [
+    '.hero__slides',
     '.site-header .brand',
     '.site-header .nav',
     '.site-header .header__actions',

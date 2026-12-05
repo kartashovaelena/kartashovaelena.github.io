@@ -94,7 +94,7 @@ design/                    макеты/скриншоты/харнессы — 
 
 ## Появление при загрузке
 
-`page-enter.js` подключён в `<head>` без defer: сразу вешает на `<html>` класс `page-enter-pending` (CSS прячет `main` и шапку), а на `DOMContentLoaded` раздаёт видимым элементам первого экрана класс `page-enter-item` с индексом задержки. Анимация `page-enter` — opacity 0→1 + `blur(8px)→0` за 800ms, шаг 100ms, максимум 6 шагов; `animationend` снимает класс, чтобы не мешать hover/другим анимациям. Срабатывает один раз при загрузке, при `prefers-reduced-motion: reduce` не запускается вовсе.
+`page-enter.js` подключён в `<head>` без defer: сразу вешает на `<html>` класс `page-enter-pending` (CSS прячет `main` и шапку), а на `DOMContentLoaded` раздаёт видимым элементам первого экрана класс `page-enter-item` — включая фон-слайдшоу `.hero__slides`, шапку и контент hero с индексом задержки. Анимация `page-enter` — opacity 0→1 + `blur(8px)→0` за 800ms, шаг 100ms, максимум 6 шагов; `animationend` снимает класс, чтобы не мешать hover/другим анимациям. Срабатывает один раз при загрузке, при `prefers-reduced-motion: reduce` не запускается вовсе.
 
 ## Доступность и качество
 
