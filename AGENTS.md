@@ -144,7 +144,7 @@ design/                    макеты/скриншоты/харнессы — 
 | «МЕНЮ» | 18 | 130% | 5% | 18px / 0.05em |
 | Кнопки | 14 | 130% | 0% | 14px / 1.3 |
 | Футер: имя | 18 / 400 | 130% | 5% | 18px / 0.05em (на ≤767 — 16px) |
-| Футер: текст | 16 | 130% | 0% | 16px / 1.3 |
+| Футер: текст и ссылки | 13 | 130% | 0% | 13px / 1.3 |
 
 Иконки берутся **только** со страницы `icons` и экспортированы через мост (`exportAsync`, SVG) в `assets/icons/ui/`: ChevronDown/Left/Right/UpOutline, MenuDefault, MenuClose, Telegram, TelegramColored, MailFill, MailOutline, Vk, Avito, PlayFill16, PauseOutline16. Монохромные подключаются как CSS-маска (`--icon-mask` + `currentColor`), чтобы цвет наследовался от кнопки; цветные (TelegramColored, Vk, Avito) — как `<img>`. Своих нарисованных иконок нет.
 
