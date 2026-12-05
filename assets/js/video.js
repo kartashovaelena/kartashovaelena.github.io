@@ -2,6 +2,8 @@
    Открытие — FLIP: превью «перелетает» в центр и растёт до размеров видео.
    Закрытие — обратно к месту превью. Фон без затемнения, только тень у видео. */
 
+import { playUISound } from "./ui-sounds.js";
+
 (function () {
   "use strict";
 
@@ -147,6 +149,9 @@
       loaded = true;
     }
 
+    /* Кадр, который сейчас на превью: с него же начинаем полный ролик,
+       чтобы во время раскрытия не было подмены/подергивания */
+    var startTime = preview.currentTime || 0;
     startRect = figure.getBoundingClientRect();
     preview.pause();
     previewVisible = false;
@@ -159,7 +164,7 @@
     if (typeof dialog.showModal === "function") dialog.showModal();
     else dialog.setAttribute("open", "");
 
-    player.currentTime = 0;
+    player.currentTime = startTime;
     player.muted = false;
     var p = player.play();
     if (p && p.catch) p.catch(function () {});
@@ -189,6 +194,14 @@
       else dialog.removeAttribute("open");
     }
 
+    /* Сразу возвращаем на экран кадр превью (не чёрный первый кадр),
+       пока окно уменьшается, — на нём же и закончим */
+    var backTime = preview.currentTime || 0;
+    player.pause();
+    try {
+      player.currentTime = backTime;
+    } catch (e) {}
+
     /* В обратную сторону крестик, подпись и тень исчезают мгновенно */
     hideChromeInstant();
 
@@ -205,48 +218,32 @@
       frames,
       { duration: CLOSE_MS, easing: EASE, fill: "both" }
     );
-    anim.onfinish = function () { fadeIntoPreview(finish); };
+    anim.onfinish = finish;
     anim.oncancel = finish;
   }
 
-  /* Видео уже стоит на месте превью — растворяем его в превью, чтобы
-     не было резкой подмены кадров. Обе стороны идут одним временем. */
-  function fadeIntoPreview(done) {
-    var FADE_MS = 180;
-    player.style.opacity = "1";
-    figure.style.visibility = "";
-    figure.style.opacity = "0";
-
-    var pending = 2;
-    function step() {
-      pending -= 1;
-      if (pending === 0) done();
-    }
-
-    var fadeOut = player.animate(
-      [{ opacity: 1 }, { opacity: 0 }],
-      { duration: FADE_MS, easing: "ease-out" }
-    );
-    fadeOut.onfinish = step;
-
-    var fadeIn = figure.animate(
-      [{ opacity: 0 }, { opacity: 1 }],
-      { duration: FADE_MS, easing: "ease-out" }
-    );
-    fadeIn.onfinish = step;
-  }
-
-  openBtn.addEventListener("click", openVideo);
 
 
-  if (closeBtn) closeBtn.addEventListener("click", closeVideo);
+  openBtn.addEventListener("click", function () {
+    playUISound("tap");
+    openVideo();
+  });
+
+
+  if (closeBtn) closeBtn.addEventListener("click", function () {
+    playUISound("press");
+    closeVideo();
+  });
 
   dialog.addEventListener("click", function (event) {
-    if (event.target === dialog) closeVideo();
+    if (event.target !== dialog) return;
+    playUISound("press");
+    closeVideo();
   });
 
   document.addEventListener("keydown", function (event) {
     if (!dialog.open || event.key !== "Escape") return;
+    playUISound("press");
     event.preventDefault();
     closeVideo();
   });
@@ -258,7 +255,6 @@
 
   dialog.addEventListener("close", function () {
     player.pause();
-    player.currentTime = 0;
     player.getAnimations().forEach(function (a) { a.cancel(); });
     player.style.opacity = "";
     figure.getAnimations().forEach(function (a) { a.cancel(); });

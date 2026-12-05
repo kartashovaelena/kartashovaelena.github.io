@@ -1,5 +1,7 @@
 /* Шапка (состояния), мобильное меню, год в футере, «наверх» */
 
+import { playUISound } from "./ui-sounds.js";
+
 (function () {
   "use strict";
 
@@ -105,11 +107,18 @@
   }
 
   if (burger && menu) {
-    burger.addEventListener("click", openMenu);
-    if (closeBtn) closeBtn.addEventListener("click", function () { closeMenu(); });
+    burger.addEventListener("click", function () {
+      playUISound("toggle");
+      openMenu();
+    });
+    if (closeBtn) closeBtn.addEventListener("click", function () {
+      playUISound("press");
+      closeMenu();
+    });
 
     document.addEventListener("keydown", function (event) {
       if (event.key === "Escape" && body.classList.contains("menu-open")) {
+        playUISound("press");
         closeMenu();
       }
     });
@@ -117,6 +126,7 @@
     menu.addEventListener("click", function (event) {
       var link = event.target.closest('a[href^="#"]');
       if (!link) return;
+      playUISound("select");
       body.classList.remove("menu-open");
       menu.setAttribute("aria-hidden", "true");
       burger.setAttribute("aria-expanded", "false");
@@ -125,6 +135,7 @@
 
     if (accordion) {
       accordion.addEventListener("click", function () {
+        playUISound("toggle");
         var expanded = accordion.getAttribute("aria-expanded") === "true";
         accordion.setAttribute("aria-expanded", String(!expanded));
       });
@@ -142,11 +153,22 @@
   var topLink = document.querySelector(".site-footer__top");
   if (topLink) {
     topLink.addEventListener("click", function (event) {
+      playUISound("click");
       event.preventDefault();
       var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
     });
   }
+
+  /* ---------- Звуки ссылок и CTA ---------- */
+
+  document.addEventListener("click", function (event) {
+    var link = event.target.closest(
+      ".btn--olive, .site-footer__links a, .site-footer__author a, .social-tile, .nav__list a, .nav__dropdown a"
+    );
+    if (!link) return;
+    playUISound(link.classList.contains("btn--olive") ? "tap" : "click");
+  });
 
   /* ---------- Год: 2026–2027, 2026–2028 и т.д. ---------- */
 

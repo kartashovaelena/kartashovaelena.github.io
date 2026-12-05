@@ -1,5 +1,7 @@
 /* Hero: кроссфейд-слайдшоу + step player + свайп мышью и пальцем */
 
+import { playUISound } from "./ui-sounds.js";
+
 (function () {
   "use strict";
 
@@ -83,16 +85,26 @@
 
   if (toggle) {
     toggle.addEventListener("click", function () {
+      playUISound("toggle");
       playing = !playing;
       updateToggle();
     });
   }
 
-  if (prev) prev.addEventListener("click", function () { go(index - 1); });
-  if (next) next.addEventListener("click", function () { go(index + 1); });
+  if (prev) prev.addEventListener("click", function () {
+    playUISound("press");
+    go(index - 1);
+  });
+  if (next) next.addEventListener("click", function () {
+    playUISound("press");
+    go(index + 1);
+  });
 
   steps.forEach(function (step, i) {
-    step.addEventListener("click", function () { go(i); });
+    step.addEventListener("click", function () {
+      playUISound("select");
+      go(i);
+    });
   });
 
   if (reduced.addEventListener) {
