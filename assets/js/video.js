@@ -141,7 +141,9 @@ import { playUISound } from "./ui-sounds.js";
   function openVideo() {
     if (dialog.open) return;
     if (!loaded) {
-      var src = player.getAttribute("data-src");
+      var webm = player.getAttribute("data-src-webm");
+      var mp4 = player.getAttribute("data-src-mp4");
+      var src = webm && player.canPlayType('video/webm; codecs="vp9, opus"') ? webm : mp4;
       if (src) {
         player.src = src;
         player.load();

@@ -16,11 +16,10 @@
 
   <link rel="preload" as="image" href="assets/img/covers/cover-1.jpg" fetchpriority="high">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Onest:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preload" href="assets/fonts/eb-garamond.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
 
-  <link rel="stylesheet" href="assets/css/style.css?v=6211a6c6">
+  <link rel="stylesheet" href="assets/css/style.css?v=ca162f45">
   <script src="assets/js/page-enter.js?v=a00878e3"></script>
 </head>
 <body>
@@ -202,6 +201,7 @@
       <figure class="hero__video" data-duration="23">
         <video class="hero__video-media" data-video-preview muted loop playsinline preload="auto"
                poster="assets/img/video-poster.jpg" aria-hidden="true">
+          <source src="assets/video/ek-process-preview.webm" type="video/webm">
           <source src="assets/video/ek-process-preview.mp4" type="video/mp4">
         </video>
         <button class="hero__video-btn" type="button" aria-haspopup="dialog" aria-controls="video-modal" aria-label="Смотреть видео о процессе">
@@ -264,13 +264,13 @@
       <span class="icon icon--24 icon-mask icon-mask--menu-close" aria-hidden="true"></span>
     </button>
     <div class="video-modal__card">
-      <video class="video-modal__player" id="video-modal-player" controls playsinline preload="metadata" data-src="assets/video/ek-process.mp4"></video>
+      <video class="video-modal__player" id="video-modal-player" controls playsinline preload="metadata" data-src-webm="assets/video/ek-process.webm" data-src-mp4="assets/video/ek-process.mp4"></video>
       <p class="video-modal__hint" id="video-modal-hint">Пример моего процесса</p>
     </div>
   </dialog>
 
   <script type="module" src="assets/js/menu.js?v=b2621def"></script>
   <script type="module" src="assets/js/hero-slider.js?v=9bc68fc3"></script>
-  <script type="module" src="assets/js/video.js?v=1f1b6158"></script>
+  <script type="module" src="assets/js/video.js?v=e518cd25"></script>
 </body>
 </html>

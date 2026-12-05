@@ -23,14 +23,18 @@ assets/js/hero-slider.js   слайдшоу, step player, свайп
 assets/js/video.js         превью видео и модалка с полным роликом
 assets/js/ui-sounds.js     звуки интерфейса (ES-модуль из скилла sound)
 assets/js/page-enter.js    появление шапки и hero из blur при загрузке
-assets/img/covers/         cover-1…4 — фоны слайдшоу
-assets/img/avatar-ek.jpg   аватарка (шапка 32, футер 44)
+assets/fonts/              EB Garamond (normal/italic) и Onest, subset woff2
+assets/img/covers/         cover-1…4 — фоны слайдшоу (ffmpeg q3)
+assets/img/avatar-ek.jpg   аватарка 176px (шапка 32, футер 44)
 assets/img/video-poster.jpg постер видео-тизера
-assets/video/ek-process.mp4           полное видео (23 c, 28 МБ, без сжатия)
-assets/video/ek-process-preview.mp4   превью: первые 7 c, 720p, без звука (~0.8 МБ)
-assets/icons/              favicon-набор, apple-touch, PWA, site.webmanifest
+assets/video/ek-process.webm          полное видео (23 c, 1080×1920, VP9+Opus, 7.5 МБ)
+assets/video/ek-process.mp4           fallback H.264 (5.4 МБ)
+assets/video/ek-process-preview.webm  превью: первые 7 c, 480p, без звука (563 КБ)
+assets/video/ek-process-preview.mp4   fallback H.264 (371 КБ)
+assets/icons/              favicon-16/32, apple-touch, PWA 192/512 + maskable, site.webmanifest
 assets/icons/ui/           SVG-иконки из Figma (telegram, vk, avito, mail, chevron-*, menu, play/pause)
-maintenance/               архив прежней версии (не используется)
+maintenance/               архив прежней версии — локально, вне git
+.agents/, skills-lock.json — скиллы инструментов, вне git
 design/                    макеты/скриншоты/харнессы — вне git (.gitignore)
 ```
 
@@ -53,7 +57,7 @@ design/                    макеты/скриншоты/харнессы — 
 
 Сетка `.hero__bottom` (`grid`, паддинг 24): слева текст, по центру step player, справа видео, снизу CTA.
 
-- Заголовок: 32px / 500 / line-height 0.9 / tracking −0.01em, две строки принудительно; слово «маслом» — `<em>` (курсив EB Garamond italic 500, в Google Fonts подключены `ital` 400/500).
+- Заголовок: 32px / 500 / line-height 0.9 / tracking −0.01em, две строки принудительно; слово «маслом» — `<em>` (курсив EB Garamond italic). Шрифты self-hosted: `assets/fonts/*.woff2`, подключены через `@font-face` в начале `style.css`, Google Fonts не используется.
 - Текст: 16px / 1.3 / `rgba(255,255,255,.9)`, ширина 374.
 - CTA: `md` 56px, padding 32, 18px, иконка Telegram.
 - Step player: пилюля 136×36 (`rgba(255,255,255,.1)` + `blur(10px)`, padding 4/8/4/4, gap между шагами 4), пауза/плей 28px, видимая точка 6px, активный шаг 28px; зона нажатия шага 16×24. В текущей версии gap 2 и точки 4px (правки заказчика) — Lighthouse target-size 0.96; вернуть 100 можно gap 8.
@@ -151,6 +155,10 @@ design/                    макеты/скриншоты/харнессы — 
 
 Белый, по центру: аватар 44, имя 18px/400 uppercase tracking 5% (как логотип в nav, без hover-подчёркивания), подпись 13px шириной 272, ряд ссылок 13px gap 16, разделитель `#e5e5e5`, копирайт и «Дизайн и код: Сергей Фёдоров» 13px; все текстовые ссылки футера (контакты, автор) — один стиль: dotted в покое, `#97A55F` на hover/focus, ниже круглая кнопка-иконка «Наверх» 44×44 (как аватар, без текста, margin-top 16). Год конца диапазона считает `menu.js`: `new Date().getFullYear() + 1`, начало зафиксировано на 2026.
 
+## Шрифты
+
+Self-hosted в `assets/fonts/`: `eb-garamond.woff2` (variable 400–500), `eb-garamond-italic.woff2`, `onest.woff2` (variable 400–500) — подмножества с нужной кириллицей/латиницей, собраны `fontTools.subset --flavor=woff2`. Подключены `@font-face` в начале `style.css`, `font-display: swap`; в `<head>` — preload двух основных файлов. Внешних запросов к Google Fonts нет.
+
 ## Файлы и кэш
 
 GitHub Pages отдаёт всё с `Cache-Control: max-age=600`. CSS/JS подключены с хешем содержимого; после правки обновлять:
@@ -160,21 +168,27 @@ HASH=$(md5 -q assets/css/style.css | cut -c1-8)
 sed -i '' -E "s/style\.css\?v=[a-f0-9]+/style.css?v=$HASH/" index.html
 ```
 
-Сейчас: css `v=9232d50d`, hero-slider `v=75424f37`, menu `v=5bf2ddae`, video `v=5a7ca211` (пересчитать после правок). Видео и картинки не версионируются.
+Сейчас: css `v=ca162f45`, hero-slider `v=9bc68fc3`, menu `v=b2621def`, video `v=e518cd25`, page-enter `v=a00878e3` (пересчитать после правок). Видео, шрифты и картинки не версионируются.
 
 ## Видео
 
-Исходник `ek-process.mp4` (1080×1920, 23 c). Превью — первые 7 c, 720p, без аудио, faststart:
+Исходники держим вне репозитория. В сайте — WebM (VP9/Opus) как основной формат и сжатый H.264 MP4 как fallback для старых Safari; `<source>` в превью и `canPlayType` в `video.js` выбирают формат сами.
 
 ```bash
-ffmpeg -t 7 -i assets/video/ek-process.mp4 -an -vf "scale=720:-2" -c:v libx264 -preset slow -crf 26 -movflags +faststart assets/video/ek-process-preview.mp4
+# полный ролик 1080×1920
+ffmpeg -i source.mp4 -c:v libvpx-vp9 -crf 31 -b:v 0 -row-mt 1 -cpu-used 2 -c:a libopus -b:a 96k assets/video/ek-process.webm
+ffmpeg -i source.mp4 -c:v libx264 -preset medium -crf 27 -c:a aac -b:a 96k -movflags +faststart assets/video/ek-process.mp4
+
+# превью: первые 7 c, 480p, без звука
+ffmpeg -t 7 -i source.mp4 -an -vf "scale=480:-2" -c:v libvpx-vp9 -crf 32 -b:v 0 -row-mt 1 -cpu-used 2 assets/video/ek-process-preview.webm
+ffmpeg -i assets/video/ek-process-preview.webm -an -c:v libx264 -preset slow -crf 27 -pix_fmt yuv420p assets/video/ek-process-preview.mp4
 ```
 
-Постер: `ffmpeg -ss 0.4 -i … -frames:v 1 assets/img/video-poster.jpg`.
+Постер: `ffmpeg -ss 0.4 -i … -frames:v 1 assets/img/video-poster.jpg`. Картинки пережаты `ffmpeg -q:v 3` (cover-3 дополнительно `scale=1920:-2`), PNG-иконки — `pngquant --quality=70-92`.
 
 ## Архив
 
-`maintenance/` — прежняя заглушка «сайт в разработке» (открывается по /maintenance/). Не участвует в вёрстке, служит точкой отката; если правите её CSS, обновите `?v=` в её файлах.
+`maintenance/` — прежняя заглушка «сайт в разработке». Остаётся локально как точка отката, но в git и на GitHub Pages не публикуется. `design/`, `.agents/`, `skills-lock.json` — тоже вне репозитория.
 
 ## Правила
 

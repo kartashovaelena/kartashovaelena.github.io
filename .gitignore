@@ -1,3 +1,8 @@
 # Reference mockups and source photos — not part of the published site
 design/
 .DS_Store
+
+# Not part of the published site
+.agents/
+maintenance/
+skills-lock.json
