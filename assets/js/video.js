@@ -99,18 +99,15 @@
       var dy = (fromCy - toCy) * (1 - t);
       var sx = sx0 + (1 - sx0) * t;
       var sy = sy0 + (1 - sy0) * t;
-      var topX = radius / sx;
-      var topY = radius / sy;
-      /* Нижние углы остаются скруглёнными почти до конца — там ещё нет подписи,
-         и только на последних 15% плавно становятся прямыми под неё. */
-      var bottomK = t <= 0.85 ? 1 : (1 - t) / 0.15;
-      var bottomX = (radius * bottomK) / sx;
-      var bottomY = (radius * bottomK) / sy;
+      /* Радиус одинаковый со всех сторон: компенсируем масштаб, чтобы
+         на экране он всё время был равен заданному в CSS. */
+      var rx = radius / sx;
+      var ry = radius / sy;
       var frame = {
         transform: "translate(" + dx + "px, " + dy + "px) scale(" + sx + ", " + sy + ")",
         borderRadius:
-          topX + "px " + topX + "px " + bottomX + "px " + bottomX + "px / " +
-          topY + "px " + topY + "px " + bottomY + "px " + bottomY + "px"
+          rx + "px " + rx + "px " + rx + "px " + rx + "px / " +
+          ry + "px " + ry + "px " + ry + "px " + ry + "px"
       };
       if (i === 0 && shadowFrom) frame.boxShadow = shadowFrom;
       if (i === FRAME_STEPS && shadowTo) frame.boxShadow = shadowTo;
