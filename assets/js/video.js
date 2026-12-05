@@ -124,22 +124,6 @@
     };
   }
 
-  var openWidth = 0;
-
-  /* Фиксируем позицию окна в пикселях на момент открытия. Панели мобильного
-     браузера меняют высоту вьюпорта во время скролла, и любое центрирование
-     от vh/svh даёт микросдвиг — здесь top больше не пересчитывается. */
-  function positionDialog() {
-    var vv = window.visualViewport;
-    var viewH = vv ? vv.height : window.innerHeight;
-    var offsetTop = vv ? vv.offsetTop : 0;
-    var h = dialog.getBoundingClientRect().height;
-    var top = Math.max(8, offsetTop + (viewH - h) / 2);
-    dialog.style.top = top + "px";
-    dialog.style.transform = "none";
-    openWidth = window.innerWidth;
-  }
-
   function revealChrome() {
     if (!dialog) return;
     dialog.classList.add("is-revealed");
@@ -174,8 +158,6 @@
 
     if (typeof dialog.showModal === "function") dialog.showModal();
     else dialog.setAttribute("open", "");
-
-    positionDialog();
 
     player.currentTime = 0;
     player.muted = false;
@@ -256,11 +238,6 @@
 
   openBtn.addEventListener("click", openVideo);
 
-  /* Новый центр считаем только при смене ширины (поворот, ресайз),
-     а не при появлении/скрытии панелей браузера */
-  window.addEventListener("resize", function () {
-    if (dialog.open && window.innerWidth !== openWidth) positionDialog();
-  });
 
   if (closeBtn) closeBtn.addEventListener("click", closeVideo);
 
@@ -282,8 +259,6 @@
   dialog.addEventListener("close", function () {
     player.pause();
     player.currentTime = 0;
-    dialog.style.top = "";
-    dialog.style.transform = "";
     player.getAnimations().forEach(function (a) { a.cancel(); });
     player.style.opacity = "";
     figure.getAnimations().forEach(function (a) { a.cancel(); });

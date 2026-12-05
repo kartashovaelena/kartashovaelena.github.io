@@ -1379,18 +1379,11 @@ body.menu-open .menu-icon span:last-child {
 
 .video-modal {
   position: fixed;
-  top: 50vh;
-  /* svh — малый стабильный вьюпорт: не меняется, когда браузер прячет панели,
-     поэтому открытое видео не сдвигается по Y при скролле на мобилке */
-  top: 50svh;
-  bottom: auto;
-  left: 0;
-  right: 0;
+  inset: 0;
   width: min(380px, calc(100vw - 96px));
   max-width: none;
   max-height: calc(100dvh - 112px);
-  max-height: calc(100svh - 112px);
-  margin: 0 auto;
+  margin: auto;
   padding: 0;
   border: 0;
   border-radius: 12px;
@@ -1398,7 +1391,6 @@ body.menu-open .menu-icon span:last-child {
   color: var(--white);
   overflow: visible;
   overscroll-behavior: contain;
-  transform: translateY(-50%);
 }
 
 .video-modal::backdrop {
@@ -1421,7 +1413,6 @@ body.menu-open .menu-icon span:last-child {
   width: 100%;
   aspect-ratio: 1080 / 1920;
   max-height: calc(100dvh - 140px);
-  max-height: calc(100svh - 140px);
   border-radius: 8px;
   /* Та же светлая рамка 10%, что у превью; рисуем поверх кадра */
   outline: 1px solid rgba(255, 255, 255, 0.1);
