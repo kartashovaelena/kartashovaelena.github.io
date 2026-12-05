@@ -1319,6 +1319,42 @@ body.menu-open .menu-icon span:last-child {
   border-color: var(--black);
 }
 
+/* ---------- Появление страницы ---------- */
+
+:root {
+  --page-enter-duration: 800ms;
+  --page-enter-stagger: 100ms;
+  --page-enter-blur: 8px;
+  --page-enter-easing: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .page-enter-pending main {
+    opacity: 0;
+  }
+
+  .page-enter-pending .site-header {
+    visibility: hidden;
+  }
+
+  .page-enter-item {
+    animation: page-enter var(--page-enter-duration) var(--page-enter-easing)
+      calc(var(--page-enter-index, 0) * var(--page-enter-stagger)) both;
+  }
+}
+
+/* После animationend класс снимается: hover и другие анимации живут отдельно */
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    filter: blur(var(--page-enter-blur));
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
 /* ---------- 404 ---------- */
 
 .error-page {
