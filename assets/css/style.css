@@ -892,8 +892,7 @@ body.menu-open .menu-icon span:last-child {
   background: rgba(255, 255, 255, 0.16);
   color: var(--white);
   cursor: pointer;
-  opacity: 0;
-  transition: background-color 0.2s var(--ease), opacity 0.2s var(--ease);
+  transition: background-color 0.2s var(--ease);
 }
 
 .player__icon {
