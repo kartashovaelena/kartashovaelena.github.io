@@ -72,14 +72,19 @@
     setDuration(player.duration);
   });
 
-  var RADIUS = 12;
   var FRAME_STEPS = 12;
+
+  function playerStyle(name) {
+    return getComputedStyle(player).getPropertyValue(name).trim();
+  }
 
   /* FLIP-кадры: элемент в финальной раскладке двигаем и масштабируем к превью.
      Радиус на каждом кадре компенсируем обратным масштабом, чтобы визуально
-     он оставался 12px, а не «съедался» трансформом. Нижние углы к концу
-     становятся прямыми — там начинается подпись. */
-  function flipFrames(from, to) {
+     он оставался прежним, а не «съедался» трансформом. Нижние углы к концу
+     становятся прямыми — там начинается подпись.
+     Тень задана только в первом и последнем кадре: браузер интерполирует
+     значения по ходу анимации (от маленькой тени превью к тени раскрытого). */
+  function flipFrames(from, to, radius, shadowFrom, shadowTo) {
     var frames = [];
     var fromCx = from.left + from.width / 2;
     var fromCy = from.top + from.height / 2;
@@ -94,21 +99,32 @@
       var dy = (fromCy - toCy) * (1 - t);
       var sx = sx0 + (1 - sx0) * t;
       var sy = sy0 + (1 - sy0) * t;
-      var topX = RADIUS / sx;
-      var topY = RADIUS / sy;
+      var topX = radius / sx;
+      var topY = radius / sy;
       /* Нижние углы остаются скруглёнными почти до конца — там ещё нет подписи,
          и только на последних 15% плавно становятся прямыми под неё. */
       var bottomK = t <= 0.85 ? 1 : (1 - t) / 0.15;
-      var bottomX = (RADIUS * bottomK) / sx;
-      var bottomY = (RADIUS * bottomK) / sy;
-      frames.push({
+      var bottomX = (radius * bottomK) / sx;
+      var bottomY = (radius * bottomK) / sy;
+      var frame = {
         transform: "translate(" + dx + "px, " + dy + "px) scale(" + sx + ", " + sy + ")",
         borderRadius:
           topX + "px " + topX + "px " + bottomX + "px " + bottomX + "px / " +
           topY + "px " + topY + "px " + bottomY + "px " + bottomY + "px"
-      });
+      };
+      if (i === 0 && shadowFrom) frame.boxShadow = shadowFrom;
+      if (i === FRAME_STEPS && shadowTo) frame.boxShadow = shadowTo;
+      frames.push(frame);
     }
     return frames;
+  }
+
+  function flipValues() {
+    return {
+      radius: parseFloat(getComputedStyle(player).borderRadius) || 8,
+      shadowFrom: playerStyle("--shadow-closed"),
+      shadowTo: playerStyle("--shadow-open")
+    };
   }
 
   function revealChrome() {
@@ -138,6 +154,7 @@
     preview.pause();
     previewVisible = false;
     figure.style.visibility = "hidden";
+    figure.style.opacity = "";
 
     dialog.classList.remove("is-instant");
     dialog.classList.remove("is-revealed");
@@ -156,10 +173,11 @@
       return;
     }
 
+    var v = flipValues();
     var finalRect = player.getBoundingClientRect();
     var anim = player.animate(
-      flipFrames(startRect, finalRect),
-      { duration: OPEN_MS, easing: EASE }
+      flipFrames(startRect, finalRect, v.radius, v.shadowFrom, v.shadowTo),
+      { duration: OPEN_MS, easing: EASE, fill: "both" }
     );
     anim.onfinish = revealChrome;
   }
@@ -182,15 +200,43 @@
       return;
     }
 
+    var v = flipValues();
     player.getAnimations().forEach(function (a) { a.cancel(); });
     var rect = player.getBoundingClientRect();
-    var frames = flipFrames(startRect, rect).reverse();
+    var frames = flipFrames(startRect, rect, v.radius, v.shadowFrom, v.shadowTo).reverse();
     var anim = player.animate(
       frames,
-      { duration: CLOSE_MS, easing: EASE }
+      { duration: CLOSE_MS, easing: EASE, fill: "both" }
     );
-    anim.onfinish = finish;
+    anim.onfinish = function () { fadeIntoPreview(finish); };
     anim.oncancel = finish;
+  }
+
+  /* Видео уже стоит на месте превью — растворяем его в превью, чтобы
+     не было резкой подмены кадров. Обе стороны идут одним временем. */
+  function fadeIntoPreview(done) {
+    var FADE_MS = 180;
+    player.style.opacity = "1";
+    figure.style.visibility = "";
+    figure.style.opacity = "0";
+
+    var pending = 2;
+    function step() {
+      pending -= 1;
+      if (pending === 0) done();
+    }
+
+    var fadeOut = player.animate(
+      [{ opacity: 1 }, { opacity: 0 }],
+      { duration: FADE_MS, easing: "ease-out" }
+    );
+    fadeOut.onfinish = step;
+
+    var fadeIn = figure.animate(
+      [{ opacity: 0 }, { opacity: 1 }],
+      { duration: FADE_MS, easing: "ease-out" }
+    );
+    fadeIn.onfinish = step;
   }
 
   openBtn.addEventListener("click", openVideo);
@@ -215,6 +261,10 @@
   dialog.addEventListener("close", function () {
     player.pause();
     player.currentTime = 0;
+    player.getAnimations().forEach(function (a) { a.cancel(); });
+    player.style.opacity = "";
+    figure.getAnimations().forEach(function (a) { a.cancel(); });
+    figure.style.opacity = "";
     figure.style.visibility = "";
     dialog.classList.remove("is-revealed");
     dialog.classList.remove("is-instant");
