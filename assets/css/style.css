@@ -1,7 +1,7 @@
 /* Сайт-портфолио Елены Карташовой */
 
 :root {
-  --font-ui: "Golos Text", "Helvetica Neue", Arial, sans-serif;
+  --font-ui: "Onest", "Helvetica Neue", Arial, sans-serif;
   --white: #ffffff;
   --black: #000000;
   --text-soft: rgba(255, 255, 255, 0.9);
@@ -923,7 +923,7 @@ body.menu-open .menu-icon span:last-child {
     "cta video";
   align-items: end;
   column-gap: 24px;
-  row-gap: 24px;
+  row-gap: 8px;
   padding: var(--pad);
 }
 
@@ -1564,7 +1564,7 @@ body.menu-open .menu-icon span:last-child {
   }
 
   .hero__text {
-    max-width: 292px;
+    max-width: 240px;
   }
 
   .player {
