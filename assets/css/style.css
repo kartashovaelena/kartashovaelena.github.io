@@ -222,6 +222,59 @@ button:focus-visible {
   transition: opacity 0.25s var(--ease);
 }
 
+/* Прогрессивный blur: blur 20px сверху → 0 на 54px (как в Figma).
+   Каждый слой — свой backdrop-filter + маска, радиус уменьшается вниз. */
+.header-blur {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.header-blur span {
+  position: absolute;
+  inset: 0;
+  -webkit-mask-image: var(--mask);
+  mask-image: var(--mask);
+}
+
+.header-blur span:nth-child(1) {
+  --mask: linear-gradient(to bottom, #000 0%, transparent 64%);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+}
+
+.header-blur span:nth-child(2) {
+  --mask: linear-gradient(to bottom, #000 0%, transparent 50%);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+.header-blur span:nth-child(3) {
+  --mask: linear-gradient(to bottom, #000 0%, transparent 38%);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.header-blur span:nth-child(4) {
+  --mask: linear-gradient(to bottom, #000 0%, transparent 27%);
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+}
+
+.header-blur span:nth-child(5) {
+  --mask: linear-gradient(to bottom, #000 0%, transparent 16%);
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .header-blur {
+    display: none;
+  }
+}
+
 .site-header.is-light {
   background: transparent;
   color: var(--black);
